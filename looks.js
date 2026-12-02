@@ -126,7 +126,7 @@ function createRoom(sec, items, { render, onActive, gapK = 1.18 }) {
 /* =====================================================================
    SALA 1 — LOOKS
    ===================================================================== */
-const figureHTML = l => `<img class="top" src="${src('sueter', l.sueter)}" alt=""><img class="pants" src="${src('cargo', l.cargo)}" alt="">`;
+const figureHTML = l => `<img class="top" src="${esc(src('sueter', l.sueter))}" alt="" decoding="async"><img class="pants" src="${esc(src('cargo', l.cargo))}" alt="" decoding="async">`;
 const KINDS = ['sueter', 'cargo'];
 const sel = LOOKS.map(l => Object.fromEntries(KINDS.map(k => [k, { on: !colorOut(k, l[k]), size: null }])));
 const lookOut = l => KINDS.filter(k => colorOut(k, l[k])).length;
@@ -270,7 +270,7 @@ if (preview) {
   document.body.appendChild(bar);
 }
 const waGeneral = waLink('Hola IVORY, quiero hacer un pedido del catálogo. ¿Me ayudan?');
-['#waTop', '#waFaq', '#waFoot'].forEach(id => { const el = $(id); if (el) el.href = waGeneral; });
+['#waTop', '#waFaq', '#waFoot', '#waMenu'].forEach(id => { const el = $(id); if (el) el.href = waGeneral; });
 
 addEventListener('keydown', e => { if (!e.target.closest('input,textarea,summary')) rooms.forEach(r => r.key(e)); });
 (function loop() { rooms.forEach(r => r.frame()); requestAnimationFrame(loop); })();
