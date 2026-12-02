@@ -336,8 +336,8 @@ window.IVORY_DATOS = {
     {
       "id": "salon",
       "name": "pantalon",
-      "detail": "salom 100 puro ",
-      "price": 222,
+      "detail": "alumnos chacoteros ",
+      "price": 9999999999,
       "sizes": [
         "S",
         "M",
@@ -346,7 +346,7 @@ window.IVORY_DATOS = {
       ],
       "tallasAgotadas": [],
       "agotado": false,
-      "desc": "chocolatasda",
+      "desc": "alumnos y todo ",
       "colors": [
         {
           "id": "color-1",
