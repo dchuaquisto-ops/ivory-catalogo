@@ -168,7 +168,7 @@
      En navegadores sin acceso a carpetas, descarga datos.js para reemplazarlo a mano.
    ===================================================================== */
 const KEY = 'ivory-admin-borrador';
-const FOLDERS = { sueter: 'img/prendas', cargo: 'img/pantalones', accesorios: 'img/accesorios', perfumes: 'img/perfumes' };
+const FOLDERS = { sueter: 'img/prendas', cargo: 'img/pantalones', ropa: 'img/ropa', accesorios: 'img/accesorios', perfumes: 'img/perfumes' };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -186,8 +186,12 @@ function normalize() {
     P.agotado = !!P.agotado; P.tallasAgotadas ||= []; P.colors ||= [];
     P.colors.forEach(c => c.agotado = !!c.agotado);
   }
-  for (const k of ['looks', 'accesorios', 'perfumes', 'packs']) D[k] ||= [];
+  for (const k of ['looks', 'ropa', 'accesorios', 'perfumes', 'packs']) D[k] ||= [];
   [...D.accesorios, ...D.perfumes].forEach(p => p.agotado = !!p.agotado);
+  D.ropa.forEach(p => {
+    p.agotado = !!p.agotado; p.sizes ||= []; p.tallasAgotadas ||= []; p.colors ||= [];
+    p.colors.forEach(c => c.agotado = !!c.agotado);
+  });
 }
 
 /* ---------- ruta "a.b.0.c" dentro de D ---------- */
@@ -219,7 +223,7 @@ function toast(msg, err = false) {
 /* ---------- conteo de agotados ---------- */
 function outCount() {
   let n = 0;
-  for (const P of Object.values(D.prendas)) n += P.agotado ? 1 : P.colors.filter(c => c.agotado).length + P.tallasAgotadas.length;
+  for (const P of [...Object.values(D.prendas), ...D.ropa]) n += P.agotado ? 1 : P.colors.filter(c => c.agotado).length + P.tallasAgotadas.length;
   return n + [...D.accesorios, ...D.perfumes].filter(p => p.agotado).length;
 }
 
@@ -227,7 +231,7 @@ function outCount() {
    PESTAÑAS
    ===================================================================== */
 const TABS = [
-  ['stock', 'Agotados'], ['ropa', 'Ropa'], ['looks', 'Looks'],
+  ['stock', 'Agotados'], ['misprendas', 'Mis prendas'], ['ropa', 'Suéter y cargo'], ['looks', 'Looks'],
   ['accesorios', 'Accesorios'], ['perfumes', 'Perfumes'], ['packs', 'Ofertas'], ['ajustes', 'Ajustes'],
 ];
 function paintTabs() {
@@ -271,7 +275,18 @@ const VIEWS = {
       <div class="lead"><div><h1>Control de <em>agotados.</em></h1>
         <p>Marca aquí lo que ya no tienes. En el catálogo se muestra con la etiqueta «Agotado» y no se puede pedir; los looks y ofertas se ajustan solos.</p></div>
         <button type="button" class="btn" data-act="allIn">Marcar todo disponible</button></div>
-      <section class="card"><header><h2>Ropa</h2></header>${ropa}</section>
+      ${D.ropa.length ? `<section class="card"><header><h2>Mis prendas</h2></header>${D.ropa.map((P, r) => `
+      <div class="avail">
+        <div class="avail-h"><b>${esc(P.name)}<small>${P.agotado ? 'Todo agotado' : 'Toca un color o talla para marcarlo agotado'}</small></b>
+          <button type="button" class="state big ${P.agotado ? 'out' : ''}" data-act="flip" data-path="ropa.${r}.agotado" aria-pressed="${P.agotado}">${P.agotado ? 'Toda la prenda agotada' : 'Prenda disponible'}</button></div>
+        ${P.sizes.length ? `<div class="chips"><span class="lbl">Tallas</span>${P.sizes.map(t => {
+          const off = P.tallasAgotadas.includes(t);
+          return `<button type="button" class="chip ${off ? 'off' : ''}" data-act="rsize" data-i="${r}" data-v="${esc(t)}" aria-pressed="${off}" ${P.agotado ? 'disabled' : ''}>${esc(t)}</button>`;
+        }).join('')}</div>` : ''}
+        <div class="chips"><span class="lbl">Colores</span>${P.colors.map((c, k) =>
+          `<button type="button" class="chip ${c.agotado ? 'off' : ''}" data-act="flip" data-path="ropa.${r}.colors.${k}.agotado" aria-pressed="${c.agotado}" ${P.agotado ? 'disabled' : ''}>${c.img ? `<img src="${esc(c.img)}" alt="">` : ''}${esc(c.name)}</button>`).join('')}</div>
+      </div>`).join('')}</section>` : ''}
+      <section class="card"><header><h2>Suéter y cargo (looks)</h2></header>${ropa}</section>
       <section class="card"><header><h2>Accesorios</h2></header>${tiles(D.accesorios, 'accesorios')}</section>
       <section class="card"><header><h2>Perfumes</h2></header>${tiles(D.perfumes, 'perfumes')}</section>`;
   },
@@ -323,6 +338,38 @@ const VIEWS = {
           </div>
           <div class="acts">${moveBtns('looks', i, D.looks.length)}</div>
         </div>`).join('') || '<p class="hint">No hay looks. La sala de looks se ocultará en el catálogo.</p>'}</div></section>`;
+  },
+
+  /* ---------- MIS PRENDAS: ropa que agrega el administrador ---------- */
+  misprendas() {
+    const list = D.ropa;
+    return `<div class="lead"><div><h1>Mis <em>prendas.</em></h1>
+      <p>Agrega aquí tu ropa: polos, casacas, jeans, lo que vendas. Cada prenda puede tener varios colores, cada uno con su foto.
+      Aparecen en la sección «Ropa» del catálogo, donde el cliente elige color y talla.</p></div>
+      <button type="button" class="btn gold" data-act="addRopa">+ Nueva prenda</button></div>
+      ${list.length ? '' : `<section class="card empty"><h2>Aún no tienes prendas</h2>
+        <p class="hint">Pulsa <b>«+ Nueva prenda»</b>, escribe el nombre y luego súbele su foto con <b>«Subir foto»</b>.</p></section>`}
+      ${list.map((p, i) => `
+      <section class="card">
+        <header><h2>${esc(p.name) || 'Prenda sin nombre'}</h2>
+          <div class="acts">${stateBtn(`ropa.${i}.agotado`, p.agotado, 'big')}${moveBtns('ropa', i, list.length)}</div></header>
+        <div class="fields">
+          <label class="f">Nombre<input type="text" data-path="ropa.${i}.name" value="${esc(p.name)}" placeholder="Ej. Polo oversize"></label>
+          <label class="f">Detalle<input type="text" data-path="ropa.${i}.detail" value="${esc(p.detail)}" placeholder="Ej. Algodón 100% · Corte relajado"></label>
+          <label class="f">Precio (S/)<input type="number" min="0" step="1" data-type="numOrNull" data-path="ropa.${i}.price" value="${p.price ?? ''}" placeholder="Vacío = Consultar"></label>
+          <label class="f">Tallas (separadas por coma)<input type="text" data-type="list" data-path="ropa.${i}.sizes" value="${esc(p.sizes.join(', '))}" placeholder="S, M, L, XL"></label>
+          <label class="f" style="grid-column:1/-1">Descripción<textarea data-path="ropa.${i}.desc" rows="2" placeholder="Tela, calce, cómo combinarla…">${esc(p.desc)}</textarea></label>
+        </div>
+        <h3>Colores y fotos (${p.colors.length})</h3>
+        <div class="rows">${p.colors.map((c, k) => `<div class="row">
+            <div class="thumb">${imgOr(c.img, c.name)}</div>
+            <div class="grid"><label class="f">Nombre del color<input type="text" data-path="ropa.${i}.colors.${k}.name" value="${esc(c.name)}" placeholder="Ej. Negro"></label></div>
+            <div class="acts">${fileBtn(`ropa.${i}.colors.${k}.img`, 'ropa', c.id, c.img ? 'Cambiar foto' : 'Subir foto')}${stateBtn(`ropa.${i}.colors.${k}.agotado`, c.agotado)}
+              <button type="button" class="ico del" data-act="delRopaColor" data-i="${i}" data-v="${k}" aria-label="Eliminar color ${esc(c.name)}">✕</button></div>
+          </div>`).join('')}</div>
+        <button type="button" class="btn sm add" data-act="addRopaColor" data-i="${i}">+ Agregar color</button>
+      </section>`).join('')}
+      ${list.length ? '<button type="button" class="btn gold" data-act="addRopa">+ Nueva prenda</button>' : ''}`;
   },
 
   accesorios() { return productView('accesorios', 'Acce<em>sorios.</em>'); },
@@ -435,8 +482,36 @@ $('#main').addEventListener('click', e => {
       if (P.tallasAgotadas.length === P.sizes.length) toast('Todas las tallas están agotadas: la prenda se mostrará como agotada.');
       break;
     }
+    case 'rsize': {
+      const P = D.ropa[i], a = P.tallasAgotadas;
+      P.tallasAgotadas = a.includes(v) ? a.filter(t => t !== v) : [...a, v];
+      break;
+    }
+    case 'addRopa': {
+      const name = prompt('Nombre de la nueva prenda (ej. Polo oversize):', ''); if (!name?.trim()) return;
+      D.ropa.push({ id: uniqueId(name, D.ropa), name: name.trim(), detail: '', price: null, sizes: ['S', 'M', 'L', 'XL'], tallasAgotadas: [],
+        agotado: false, desc: '', colors: [{ id: 'color-1', name: 'Único', img: '', agotado: false }] });
+      tab = 'misprendas';
+      toast('Prenda creada. Ahora súbele su foto con «Subir foto», ponle precio y pulsa «Guardar cambios».');
+      requestAnimationFrame(() => scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+      break;
+    }
+    case 'addRopaColor': {
+      const P = D.ropa[i], name = prompt('Nombre del color (ej. Negro):', ''); if (!name?.trim()) return;
+      P.colors.push({ id: uniqueId(name, P.colors), name: name.trim(), img: '', agotado: false });
+      toast('Color agregado. Súbele su foto con «Subir foto».');
+      break;
+    }
+    case 'delRopaColor': {
+      const P = D.ropa[i], k = +v;
+      if (P.colors.length === 1) return toast('La prenda necesita al menos un color. Si no la vendes más, elimina la prenda con ✕.', true);
+      if (!confirm(`¿Eliminar el color «${P.colors[k].name}»?`)) return;
+      P.colors.splice(k, 1);
+      break;
+    }
     case 'allIn':
       if (!confirm('¿Marcar todos los productos, colores y tallas como disponibles?')) return;
+      D.ropa.forEach(P => { P.agotado = false; P.tallasAgotadas = []; P.colors.forEach(c => c.agotado = false); });
       for (const P of Object.values(D.prendas)) { P.agotado = false; P.tallasAgotadas = []; P.colors.forEach(c => c.agotado = false); }
       [...D.accesorios, ...D.perfumes].forEach(p => p.agotado = false);
       break;
@@ -562,12 +637,14 @@ $('#save').addEventListener('click', async () => {
     const dir = await folder();
     // 1) Las fotos nuevas se convierten en archivos dentro de img/
     const refs = [];
-    for (const [k, P] of Object.entries(D.prendas)) P.colors.forEach(c => refs.push([c, FOLDERS[k] || 'img/prendas', 'png']));
-    for (const key of ['accesorios', 'perfumes']) D[key].forEach(p => refs.push([p, FOLDERS[key], 'jpg']));
-    for (const [obj, dirPath] of refs) {
+    for (const [k, P] of Object.entries(D.prendas)) P.colors.forEach(c => refs.push([c, FOLDERS[k] || 'img/prendas', c.id]));
+    D.ropa.forEach(p => p.colors.forEach(c => refs.push([c, FOLDERS.ropa, `${p.id}-${c.id}`])));
+    for (const key of ['accesorios', 'perfumes']) D[key].forEach(p => refs.push([p, FOLDERS[key], p.id]));
+    let n = 0;
+    for (const [obj, dirPath, base] of refs) {
       if (!obj.img?.startsWith('data:')) continue;
       const blob = await (await fetch(obj.img)).blob();
-      const path = `${dirPath}/${obj.id}-${Date.now().toString(36)}.${blob.type === 'image/png' ? 'png' : 'jpg'}`;
+      const path = `${dirPath}/${base}-${Date.now().toString(36)}${n++}.${blob.type === 'image/png' ? 'png' : 'jpg'}`;
       await writeFile(dir, path, blob);
       obj.img = path;
     }

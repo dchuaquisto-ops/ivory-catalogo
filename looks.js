@@ -17,6 +17,7 @@ const WHATSAPP = D.whatsapp || '';
 const waLink = text => `https://wa.me/${WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
 const PRENDAS = D.prendas;
 const LOOKS = D.looks || [];
+const ROPA = (D.ropa || []).filter(p => p.colors && p.colors.length);
 const ACCESORIOS = D.accesorios || [];
 const PERFUMES = D.perfumes || [];
 const PACKS = (D.packs || []).filter(pk => PRENDAS[pk.prenda]);
@@ -240,6 +241,77 @@ function productRoom(id, items, category) {
     $('.stepper span', sec).textContent = qty[i]; update(i);
   });
 }
+/* =====================================================================
+   SALA «ROPA» — prendas agregadas desde el panel (color + talla + cantidad)
+   ===================================================================== */
+(function ropaRoom() {
+  const sec = $('#ropa');
+  const tagged = p => p.tallasAgotadas || [];
+  const itemOut = p => p.agotado || p.colors.every(c => c.agotado) || (p.sizes?.length > 0 && p.sizes.every(t => tagged(p).includes(t)));
+  const st = ROPA.map(p => ({ c: Math.max(0, p.colors.findIndex(c => !c.agotado)), size: null, q: 1 }));
+  const cur = i => ROPA[i].colors[st[i].c];
+  const room = createRoom(sec, ROPA, {
+    gapK: 1.12,
+    render: (p, i) => `<figure class="card${itemOut(p) ? ' sold' : ''}" role="button" tabindex="-1" aria-label="${esc(p.name)}${itemOut(p) ? ' (agotado)' : ''}"><span class="shadow"></span>
+      <img src="${esc(cur(i).img)}" alt="${esc(p.name)}" loading="lazy" decoding="async"><figcaption>${esc(p.name)}</figcaption>${itemOut(p) ? '<span class="soldtag">Agotado</span>' : ''}</figure>`,
+    onActive: i => show(i, true),
+  });
+  if (!ROPA.length) return;
+  $('.p-count', sec).textContent = `${ROPA.length} ${ROPA.length === 1 ? 'prenda' : 'prendas'}`;
+  const wa = $('.p-wa', sec), waText = wa.innerHTML, box = $('.p-prod', sec);
+
+  function show(i, animate) {
+    const p = ROPA[i], s = st[i], c = cur(i), out = itemOut(p);
+    $('.p-name', sec).textContent = p.name;
+    box.innerHTML = `<div class="ph"><img src="${esc(c.img)}" alt="${esc(p.name)} ${esc(c.name)}"></div>
+      <span class="eyebrow">IVORY · Ropa${p.detail ? ' · ' + esc(p.detail) : ''}</span>
+      <h3>${esc(p.name)}</h3>
+      ${p.price ? `<div class="pp">S/ ${p.price}</div>` : ''}
+      ${p.desc ? `<p>${esc(p.desc)}</p>` : ''}
+      ${out ? '<span class="sold-lbl big">Agotado</span>' : `
+      ${p.colors.length > 1 ? `<div class="opt"><span class="opt-l">Color: <b>${esc(c.name)}</b></span><div class="swatches" role="group" aria-label="Color">${
+        p.colors.map((k, n) => `<button type="button" data-c="${n}" class="${n === s.c ? 'on' : ''}${k.agotado ? ' no' : ''}" aria-pressed="${n === s.c}" aria-label="${esc(k.name)}${k.agotado ? ' (agotado)' : ''}" title="${esc(k.name)}${k.agotado ? ' · agotado' : ''}"${k.agotado ? ' disabled' : ''}><img src="${esc(k.img)}" alt=""></button>`).join('')}</div></div>`
+        : `<div class="opt"><span class="opt-l">Color: <b>${esc(c.name)}</b></span></div>`}
+      ${p.sizes?.length ? `<div class="opt"><span class="opt-l">Talla</span><div class="sizes" role="group" aria-label="Talla">${
+        p.sizes.map(t => { const no = tagged(p).includes(t);
+          return `<button type="button" data-size="${esc(t)}" class="${s.size === t ? 'on' : ''}${no ? ' no' : ''}" aria-pressed="${s.size === t}"${no ? ' disabled title="Talla agotada"' : ''}>${esc(t)}</button>`; }).join('')}</div></div>` : ''}
+      <div class="opt"><span class="opt-l">Cantidad</span><div class="stepper" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><span>${s.q}</span><button type="button" data-q="1" aria-label="Más">+</button></div></div>`}`;
+    if (animate) restart(box);
+    update(i);
+  }
+  function update(i) {
+    const p = ROPA[i], s = st[i], c = cur(i);
+    if (itemOut(p)) {
+      $('.p-price', sec).textContent = 'Agotado';
+      $('.p-note', sec).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
+      wa.innerHTML = 'Avisarme cuando vuelva <span class="arr"></span>';
+      wa.href = waLink(`Hola IVORY, me interesa ${p.name}. ¿Me avisan cuando vuelva a estar disponible?`);
+      return;
+    }
+    wa.innerHTML = waText;
+    const needSize = p.sizes?.length && !s.size;
+    $('.p-price', sec).textContent = p.price ? `S/ ${p.price * s.q}` : 'Consultar';
+    $('.p-note', sec).textContent = needSize ? 'Elige tu talla: la enviamos en el mensaje.'
+      : p.price ? `${s.q} × S/ ${p.price}` : 'Te confirmamos precio y disponibilidad por WhatsApp.';
+    const det = [`color ${c.name.toLowerCase()}`, p.sizes?.length ? `talla ${s.size || 'por definir'}` : ''].filter(Boolean).join(' — ');
+    wa.href = waLink(p.price
+      ? `Hola IVORY, quiero ${s.q} × ${p.name} (${det}) — S/ ${p.price * s.q}.`
+      : `Hola IVORY, me interesa ${s.q} × ${p.name} (${det}). ¿Precio y disponibilidad?`);
+  }
+  box.addEventListener('click', e => {
+    const i = room.active, s = st[i], p = ROPA[i];
+    const cb = e.target.closest('[data-c]:not([disabled])'), sb = e.target.closest('[data-size]:not([disabled])'), qb = e.target.closest('[data-q]');
+    if (cb) {
+      s.c = +cb.dataset.c;
+      const img = sec.querySelectorAll('.track .card img')[i]; if (img) img.src = cur(i).img;
+    } else if (sb) s.size = s.size === sb.dataset.size ? null : sb.dataset.size;
+    else if (qb) s.q = Math.max(1, Math.min(9, s.q + +qb.dataset.q));
+    else return;
+    show(i, false);
+    box.querySelector(cb ? `[data-c="${s.c}"]` : sb ? `[data-size="${CSS.escape(sb.dataset.size)}"]` : `[data-q="${qb.dataset.q}"]`)?.focus();
+  });
+})();
+
 productRoom('accesorios', ACCESORIOS, 'Accesorios');
 productRoom('perfumes', PERFUMES, 'Perfumes');
 
