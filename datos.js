@@ -98,21 +98,21 @@ window.IVORY_DATOS = {
           "id": "arena",
           "name": "Arena",
           "img": "img/pantalones/arena.png",
-          "agotado": true
+          "agotado": false
         }
       ]
     }
   },
   "looks": [
     {
-      "name": "Puerto",
-      "sueter": "azul-marino",
-      "cargo": "arena"
-    },
-    {
       "name": "Nocturno",
       "sueter": "negro",
       "cargo": "beige"
+    },
+    {
+      "name": "Puerto",
+      "sueter": "azul-marino",
+      "cargo": "arena"
     },
     {
       "name": "Contraste",
@@ -311,10 +311,10 @@ window.IVORY_DATOS = {
   ],
   "ropa": [
     {
-      "id": "pantalones-baggy",
-      "name": "pantalones baggy",
-      "detail": "100 aldondo",
-      "price": 70,
+      "id": "pantalones",
+      "name": "pantalones",
+      "detail": "ealdjfhmhsdbf",
+      "price": 232,
       "sizes": [
         "S",
         "M",
@@ -323,12 +323,12 @@ window.IVORY_DATOS = {
       ],
       "tallasAgotadas": [],
       "agotado": false,
-      "desc": "es una tela de algondo que no te hace sudar ideal para hacer deportes",
+      "desc": "sdgeryruntyudtyjdtykdtuktkituiketiety",
       "colors": [
         {
           "id": "color-1",
           "name": "Único",
-          "img": "img/ropa/pantalones-baggy-color-1-mx6c1dx40.jpg",
+          "img": "img/ropa/pantalones-color-1-mx6gtt9d0.png",
           "agotado": false
         }
       ]
