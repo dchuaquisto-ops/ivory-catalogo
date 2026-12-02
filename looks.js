@@ -1,0 +1,276 @@
+/* =====================================================================
+   IVORY — Catálogo «Pruébate el look»
+   Tres salas con el mismo funcionamiento: Looks, Accesorios y Perfumes.
+   La fila se recorre con el mouse (o deslizando en el celular); lo del centro
+   se ve nítido y su detalle aparece en el panel derecho.
+   ===================================================================== */
+
+/* ---------- DATOS ----------
+   Todo el contenido (prendas, colores, looks, accesorios, perfumes, packs y lo que está agotado)
+   vive en datos.js y se edita desde el panel admin.html.
+   Si el administrador tiene cambios sin publicar en este navegador, se muestran aquí como vista previa. */
+const BORRADOR = 'ivory-admin-borrador';
+let D = window.IVORY_DATOS, preview = false;
+try { const b = localStorage.getItem(BORRADOR); if (b) { D = JSON.parse(b); preview = true; } } catch (e) {}
+
+const WHATSAPP = D.whatsapp || '';
+const waLink = text => `https://wa.me/${WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+const PRENDAS = D.prendas;
+const LOOKS = D.looks || [];
+const ACCESORIOS = D.accesorios || [];
+const PERFUMES = D.perfumes || [];
+const PACKS = (D.packs || []).filter(pk => PRENDAS[pk.prenda]);
+
+/* ---------- STOCK ---------- */
+const color = (kind, id) => PRENDAS[kind].colors.find(c => c.id === id) || { id, name: id, img: '', agotado: true };
+const sizeOut = (kind, t) => PRENDAS[kind].agotado || (PRENDAS[kind].tallasAgotadas || []).includes(t);
+const allSizesOut = kind => PRENDAS[kind].sizes.every(t => sizeOut(kind, t));
+const colorOut = (kind, id) => PRENDAS[kind].agotado || color(kind, id).agotado || allSizesOut(kind);
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+const $ = (s, root = document) => root.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const pad2 = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const src = (kind, id) => color(kind, id).img;
+const money = p => p ? `S/ ${p}` : 'Consultar';
+const restart = el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); };
+
+/* =====================================================================
+   SALA: fila que sigue al mouse (reutilizable)
+   ===================================================================== */
+const rooms = [];
+function createRoom(sec, items, { render, onActive, gapK = 1.18 }) {
+  const stage = $('.stage', sec), track = $('.track', sec), dot = $('.dot', sec), N = items.length;
+  if (!N) {   // sala vacía: se oculta junto con sus enlaces
+    sec.hidden = true;
+    document.querySelectorAll(`a[href="#${sec.id}"]`).forEach(a => a.hidden = true);
+    return { frame() {}, key() {}, active: -1 };
+  }
+  track.innerHTML = items.map(render).join('');
+  const figs = [...track.children];
+  figs.forEach((f, i) => { f.dataset.i = i; });
+  $('.t', sec).textContent = pad2(N);
+  const S = { pos: 0, target: 0, vel: 0, active: -1, drag: null, moved: false };
+  const mouse = { x: 0, y: 0, dx: 0, dy: 0, in: false };
+  const gap = () => figs[0].offsetWidth * (innerWidth <= 560 ? gapK + 0.12 : gapK);
+
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    if (e.pointerType !== 'mouse') return;
+    if (!mouse.in) { mouse.dx = mouse.x; mouse.dy = mouse.y; }
+    mouse.in = true;
+    const onUi = e.target.closest('.rooms, .intro');
+    dot.classList.toggle('on', !onUi);
+    if (onUi) return;
+    S.target = clamp((mouse.x - r.width * 0.12) / (r.width * 0.76)) * (N - 1);
+    const over = e.target.closest('[data-i]');
+    dot.classList.toggle('big', !!over && +over.dataset.i === S.active);
+  });
+  stage.addEventListener('pointerleave', () => { mouse.in = false; dot.classList.remove('on', 'big'); S.target = Math.round(S.target); });
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || e.target.closest('a,button')) return;
+    S.drag = { x: e.clientX, start: S.target }; S.moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!S.drag) return;
+    const dx = e.clientX - S.drag.x; if (Math.abs(dx) > 6) S.moved = true;
+    S.target = clamp(S.drag.start - dx / (gap() * 1.1), 0, N - 1);
+  });
+  const endDrag = () => { if (!S.drag) return; S.target = Math.round(S.target); S.drag = null; setTimeout(() => S.moved = false, 0); };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  track.addEventListener('click', e => {
+    const f = e.target.closest('[data-i]'); if (!f || S.moved) return;
+    const i = +f.dataset.i;
+    if (i === S.active && matchMedia('(max-width:980px)').matches) $('.panel', sec).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    else S.target = i;
+  });
+
+  function frame() {
+    const r = sec.getBoundingClientRect(); if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    const prev = S.pos;
+    S.pos = reduce || S.drag ? S.target : S.pos + (S.target - S.pos) * 0.085;
+    if (Math.abs(S.target - S.pos) < 0.0008) S.pos = S.target;
+    S.vel += ((S.pos - prev) - S.vel) * 0.3;
+    const G = gap(), speed = Math.abs(S.vel);
+    figs.forEach((f, i) => {
+      const d = i - S.pos, ad = Math.abs(d);
+      const s = 1 - Math.min(ad, 4) * 0.035;
+      const blur = Math.min(9, Math.max(0, ad - 0.35) * 2.6 + speed * 40);
+      f.style.transform = `translateX(-50%) translateX(${(d * G).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      f.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      f.style.opacity = clamp(1 - Math.max(0, ad - 2.6) * 0.5).toFixed(3);
+      f.style.zIndex = 20 - Math.round(ad);
+    });
+    const active = Math.round(S.pos);
+    if (active !== S.active) { S.active = active; $('.n', sec).textContent = pad2(active + 1); onActive(active); }
+    mouse.dx += (mouse.x - mouse.dx) * 0.25; mouse.dy += (mouse.y - mouse.dy) * 0.25;
+    dot.style.transform = `translate(${mouse.dx.toFixed(1)}px,${mouse.dy.toFixed(1)}px)`;
+    const bar = $('.bar i', sec), w = 100 / N;
+    bar.style.left = (S.pos * w).toFixed(2) + '%'; bar.style.width = w.toFixed(2) + '%';
+  }
+  function key(e) {
+    const r = sec.getBoundingClientRect(); if (r.top > innerHeight * 0.4 || r.bottom < innerHeight * 0.6) return;
+    if (e.key === 'ArrowLeft') S.target = Math.max(0, Math.round(S.target) - 1);
+    if (e.key === 'ArrowRight') S.target = Math.min(N - 1, Math.round(S.target) + 1);
+  }
+  const room = { frame, key, get active() { return S.active; } };
+  rooms.push(room);
+  return room;
+}
+
+/* =====================================================================
+   SALA 1 — LOOKS
+   ===================================================================== */
+const figureHTML = l => `<img class="top" src="${src('sueter', l.sueter)}" alt=""><img class="pants" src="${src('cargo', l.cargo)}" alt="">`;
+const KINDS = ['sueter', 'cargo'];
+const sel = LOOKS.map(l => Object.fromEntries(KINDS.map(k => [k, { on: !colorOut(k, l[k]), size: null }])));
+const lookOut = l => KINDS.filter(k => colorOut(k, l[k])).length;
+const looksRoom = createRoom($('#looks'), LOOKS, {
+  render: l => {
+    const out = lookOut(l);
+    return `<div class="look${out === KINDS.length ? ' sold' : ''}" role="button" tabindex="-1"
+    aria-label="Look ${esc(l.name)}: ${PRENDAS.sueter.short} ${esc(color('sueter', l.sueter).name.toLowerCase())} y ${PRENDAS.cargo.short} ${esc(color('cargo', l.cargo).name.toLowerCase())}${out ? ' (agotado)' : ''}">
+    <span class="shadow"></span><span class="wall">${figureHTML(l)}</span>${figureHTML(l)}${out ? `<span class="soldtag">${out === KINDS.length ? 'Agotado' : 'Pieza agotada'}</span>` : ''}</div>`;
+  },
+  onActive: showLook,
+});
+
+function showLook(i) {
+  const l = LOOKS[i];
+  $('#lookName').textContent = l.name;
+  $('#pieces').innerHTML = KINDS.map((kind, k) => {
+    const P = PRENDAS[kind], c = color(kind, l[kind]), st = sel[i][kind], out = colorOut(kind, c.id);
+    return `<article class="piece${st.on ? '' : ' out'}${out ? ' soldout' : ''}" data-kind="${kind}">
+      <div class="thumb"><b>${k + 1}</b><img src="${esc(c.img)}" alt=""></div>
+      <div>
+        <span class="eyebrow">IVORY · ${esc(P.short)}</span>
+        <h3>${esc(P.label)} ${esc(c.name.toLowerCase())}</h3>
+        <span class="pr">${out ? '<span class="sold-lbl">Agotado</span>' : `S/ ${P.price}`}</span>
+        <div class="sizes" role="group" aria-label="Talla">${P.sizes.map(t => {
+          const no = out || sizeOut(kind, t);
+          return `<button type="button" data-size="${esc(t)}" class="${st.size === t ? 'on' : ''}${no ? ' no' : ''}" aria-pressed="${st.size === t}"${no ? ' disabled title="Talla agotada"' : ''}>${esc(t)}</button>`;
+        }).join('')}</div>
+      </div>
+      <button type="button" class="add" aria-label="${out ? 'Agotado' : st.on ? 'Quitar del pedido' : 'Agregar al pedido'}"${out ? ' disabled' : ''}>+</button>
+    </article>`;
+  }).join('');
+  restart($('#pieces'));
+  updateTotal(i);
+}
+$('#pieces').addEventListener('click', e => {
+  const i = looksRoom.active, piece = e.target.closest('.piece'); if (!piece || piece.classList.contains('soldout')) return;
+  const st = sel[i][piece.dataset.kind];
+  const sz = e.target.closest('[data-size]:not([disabled])');
+  if (sz) {
+    st.size = st.size === sz.dataset.size ? null : sz.dataset.size; st.on = true;
+    piece.classList.remove('out');
+    piece.querySelectorAll('[data-size]').forEach(b => { const on = b.dataset.size === st.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  } else if (e.target.closest('.add')) {
+    st.on = !st.on; piece.classList.toggle('out', !st.on);
+    e.target.closest('.add').setAttribute('aria-label', st.on ? 'Quitar del pedido' : 'Agregar al pedido');
+  } else return;
+  updateTotal(i);
+});
+function updateTotal(i) {
+  const l = LOOKS[i], s = sel[i];
+  const kinds = KINDS.filter(k => s[k].on && !colorOut(k, l[k]));
+  const total = kinds.reduce((n, k) => n + PRENDAS[k].price, 0);
+  $('#pieceCount').textContent = `${kinds.length} ${kinds.length === 1 ? 'pieza' : 'piezas'}`;
+  $('#lookTotalPrice').textContent = lookOut(l) === KINDS.length ? 'Agotado' : `S/ ${total}`;
+  const missing = kinds.filter(k => !s[k].size).length;
+  $('#lookNote').textContent = lookOut(l) === KINDS.length ? 'Este look está agotado por ahora. Mira los demás looks.'
+    : !kinds.length ? 'Agrega al menos una prenda con el botón +.'
+    : missing ? 'Elige tus tallas: las enviamos en el mensaje.' : 'Listo: tallas elegidas.';
+  const lines = kinds.map(k => `• ${PRENDAS[k].label} ${color(k, l[k]).name.toLowerCase()} — talla ${s[k].size || 'por definir'} — S/ ${PRENDAS[k].price}`);
+  const a = $('#waLook');
+  a.href = waLink(`Hola IVORY, quiero el look «${l.name}»:\n${lines.join('\n')}\nTotal: S/ ${total}`);
+  a.style.pointerEvents = kinds.length ? '' : 'none'; a.style.opacity = kinds.length ? '' : '.4';
+}
+
+/* =====================================================================
+   SALAS 2 y 3 — ACCESORIOS Y PERFUMES
+   ===================================================================== */
+function productRoom(id, items, category) {
+  const sec = $('#' + id), qty = items.map(() => 1);
+  const room = createRoom(sec, items, {
+    gapK: 1.12,
+    render: p => `<figure class="card${p.agotado ? ' sold' : ''}" role="button" tabindex="-1" aria-label="${esc(p.name)}${p.agotado ? ' (agotado)' : ''}"><span class="shadow"></span>
+      <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)}</figcaption>${p.agotado ? '<span class="soldtag">Agotado</span>' : ''}</figure>`,
+    onActive: i => show(i),
+  });
+  $('.p-cat', sec).textContent = category;
+  $('.p-count', sec).textContent = `${items.length} piezas`;
+  const wa = $('.p-wa', sec), waText = wa.innerHTML;
+  function show(i) {
+    const p = items[i];
+    $('.p-name', sec).textContent = p.name;
+    const box = $('.p-prod', sec);
+    box.innerHTML = `<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
+      <span class="eyebrow">IVORY · ${esc(category)} · ${esc(p.detail)}</span>
+      <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+      ${p.agotado ? '<span class="sold-lbl big">Agotado</span>'
+        : `<div class="stepper" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><span>${qty[i]}</span><button type="button" data-q="1" aria-label="Más">+</button></div>`}`;
+    restart(box);
+    update(i);
+  }
+  function update(i) {
+    const p = items[i], q = qty[i];
+    if (p.agotado) {
+      $('.p-price', sec).textContent = 'Agotado';
+      $('.p-note', sec).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
+      wa.innerHTML = 'Avisarme cuando vuelva <span class="arr"></span>';
+      wa.href = waLink(`Hola IVORY, me interesa ${p.name} (${p.detail}). ¿Me avisan cuando vuelva a estar disponible?`);
+      return;
+    }
+    wa.innerHTML = waText;
+    $('.p-price', sec).textContent = p.price ? `S/ ${p.price * q}` : 'Consultar';
+    $('.p-note', sec).textContent = p.price ? `${q} × S/ ${p.price}` : 'Te confirmamos precio y disponibilidad por WhatsApp.';
+    wa.href = waLink(p.price
+      ? `Hola IVORY, quiero ${q} × ${p.name} (${p.detail}) — S/ ${p.price * q}.`
+      : `Hola IVORY, me interesa ${q} × ${p.name} (${p.detail}). ¿Precio y disponibilidad?`);
+  }
+  $('.p-prod', sec).addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const i = room.active; qty[i] = Math.max(1, Math.min(9, qty[i] + +b.dataset.q));
+    $('.stepper span', sec).textContent = qty[i]; update(i);
+  });
+}
+productRoom('accesorios', ACCESORIOS, 'Accesorios');
+productRoom('perfumes', PERFUMES, 'Perfumes');
+
+/* =====================================================================
+   PRECIOS, ENLACES Y BUCLE
+   ===================================================================== */
+$('#groups').innerHTML = PACKS.map(pk => {
+  const P = PRENDAS[pk.prenda], out = P.agotado || allSizesOut(pk.prenda) || P.colors.every(c => colorOut(pk.prenda, c.id));
+  const sizes = P.sizes.filter(t => !sizeOut(pk.prenda, t));
+  return `<div class="group${out ? ' sold' : ''}"><h3>${esc(P.label)}<small>${out ? 'Agotado por ahora' : `Tallas ${sizes.map(esc).join(' · ')}`}</small></h3><div class="tiers">${
+  pk.tiers.map(k => {
+    const unit = pk.unit[k.n === 1 ? 0 : 1];
+    return `<article class="tier${k.best ? ' best' : ''}">${out ? '<span class="tag">Agotado</span>' : k.tag ? `<span class="tag">${esc(k.tag)}</span>` : ''}
+      <span class="qty">${k.n} ${esc(unit)}</span>
+      <span class="amt"><small>S/</small>${k.total}</span>
+      <span class="each">${k.n === 1 ? 'Precio regular' : `S/ ${(k.total / k.n).toFixed(2)} cada uno · combina colores`}</span>
+      ${out ? '<span class="btn ghost is-off">Agotado</span>'
+        : `<a class="btn${k.best ? '' : ' ghost'}" target="_blank" rel="noopener" href="${waLink(`Hola IVORY, quiero ${k.n} ${unit} ${pk.name} (S/ ${k.total}).\nColor(es): \nTalla(s): `)}">Pedir por WhatsApp <span class="arr"></span></a>`}
+    </article>`;
+  }).join('')}</div></div>`;
+}).join('');
+
+// Aviso de vista previa (solo lo ve el administrador en su navegador)
+if (preview) {
+  const bar = document.createElement('div');
+  bar.className = 'preview-bar';
+  bar.innerHTML = 'Vista previa con cambios del panel admin (solo en este navegador). <a href="admin.html">Volver al panel</a>';
+  document.body.appendChild(bar);
+}
+const waGeneral = waLink('Hola IVORY, quiero hacer un pedido del catálogo. ¿Me ayudan?');
+['#waTop', '#waFaq', '#waFoot'].forEach(id => { const el = $(id); if (el) el.href = waGeneral; });
+
+addEventListener('keydown', e => { if (!e.target.closest('input,textarea,summary')) rooms.forEach(r => r.key(e)); });
+(function loop() { rooms.forEach(r => r.frame()); requestAnimationFrame(loop); })();

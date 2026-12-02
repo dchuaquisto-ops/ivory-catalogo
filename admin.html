@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IVORY — Panel de administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rico:#1a1210; --rico-2:#231915; --rico-3:#2e221c; --rico-4:#3a2b23; --noche:#120c0a;
+    --ivory:#f3ece2; --cream:#e9e0d3; --topo:#a2958a; --topo-2:#76695f;
+    --templado:#b8873f; --templado-2:#d9b77c;
+    --oro:linear-gradient(100deg,#8a6430 0%,#d9b77c 35%,#f1dcb3 50%,#c79a55 68%,#8a6430 100%);
+    --hair:rgba(243,236,226,.12); --hair-2:rgba(217,183,124,.3);
+    --ok:#8fb38a; --bad:#e08a7a;
+    --display:"Cormorant Garamond",Georgia,serif; --mark:"Bodoni Moda",Didot,Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--rico);color:var(--ivory);font-family:var(--sans);font-weight:300;font-size:14px;-webkit-font-smoothing:antialiased}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{background:none;border:0;padding:0;cursor:pointer}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:1px solid var(--templado-2);outline-offset:3px}
+  [hidden]{display:none!important}
+
+  /* cabecera */
+  .top{position:sticky;top:0;z-index:20;background:rgba(18,12,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+  .top .in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .brand{font-family:var(--mark);font-size:22px;letter-spacing:.16em}
+  .brand i{color:var(--templado-2);font-style:normal}
+  .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.36em;text-transform:uppercase;color:var(--topo);margin-top:3px}
+  .status{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--topo);display:flex;align-items:center;gap:8px}
+  .status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .status.dirty{color:var(--templado-2)}
+  .status.dirty::before{background:var(--templado-2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid var(--hair-2);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+  .btn:hover{background:var(--ivory);color:var(--rico);border-color:var(--ivory)}
+  .btn.gold{background:var(--oro);background-size:200% 100%;color:var(--rico);border-color:transparent;font-weight:500}
+  .btn.gold:hover{background-position:100% 0}
+  .btn.sm{padding:8px 12px;font-size:9.5px}
+  .tabs{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs button{padding:12px 14px 13px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--topo);border-bottom:2px solid transparent;white-space:nowrap}
+  .tabs button:hover{color:var(--ivory)}
+  .tabs button.on{color:var(--ivory);border-bottom-color:var(--templado-2)}
+  .tabs .n{display:inline-block;min-width:18px;margin-left:6px;padding:1px 5px;border-radius:9px;background:var(--bad);color:var(--rico);font-size:9.5px;letter-spacing:0;text-align:center}
+
+  main{max-width:1180px;margin:0 auto;padding:30px 24px 120px}
+  .lead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+  h1{font-family:var(--display);font-weight:400;font-size:40px;margin:0;line-height:1}
+  h1 em{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead p{margin:8px 0 0;color:var(--topo);max-width:62ch;line-height:1.6}
+  .card{background:var(--rico-2);border:1px solid var(--hair);padding:22px 24px;margin-bottom:18px;position:relative}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--oro);opacity:.7}
+  .card > header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  h2{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
+  h3{font-size:10px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--topo);margin:22px 0 12px}
+  .hint{font-size:12px;color:var(--topo);line-height:1.55}
+
+  /* campos */
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+  label.f{display:flex;flex-direction:column;gap:6px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--topo)}
+  input[type=text],input[type=number],input[type=tel],select,textarea{width:100%;background:var(--rico);border:1px solid var(--hair);padding:10px 12px;font-size:14px;letter-spacing:0;text-transform:none;border-radius:0;transition:border-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--templado-2)}
+  textarea{resize:vertical;min-height:62px;line-height:1.5}
+  select option{background:var(--rico-2)}
+
+  /* estado disponible / agotado */
+  .state{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(143,179,138,.5);color:var(--ok);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+  .state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .state.out{border-color:rgba(224,138,122,.6);color:var(--bad);background:rgba(224,138,122,.08)}
+  .state.big{padding:10px 16px;font-size:10.5px}
+
+  /* disponibilidad */
+  .avail + .avail{border-top:1px solid var(--hair);margin-top:20px;padding-top:20px}
+  .avail-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .avail-h b{font-family:var(--display);font-weight:400;font-size:22px}
+  .avail-h b small{font-family:var(--sans);font-size:12px;color:var(--topo);margin-left:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+  .chips .lbl{width:70px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--topo)}
+  .chip{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border:1px solid var(--hair-2);font-size:13px;transition:border-color .2s,background .2s}
+  .chip:hover{border-color:var(--templado-2)}
+  .chip img{width:26px;height:26px;object-fit:contain}
+  .chip.off{border-color:rgba(224,138,122,.55);color:var(--bad);background:rgba(224,138,122,.08);text-decoration:line-through}
+  .chip.off img{filter:grayscale(1);opacity:.5}
+  .chip[disabled]{opacity:.4;cursor:not-allowed}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .tile{background:var(--rico);border:1px solid var(--hair);padding:10px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left;transition:border-color .2s}
+  .tile:hover{border-color:var(--hair-2)}
+  .tile img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--rico-3)}
+  .tile span.nm{font-family:var(--display);font-size:18px;line-height:1.1}
+  .tile.out img{filter:grayscale(1) brightness(.6)}
+  .tile .state{justify-content:center}
+
+  /* filas editables */
+  .rows{display:grid;gap:10px}
+  .row{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:var(--rico);border:1px solid var(--hair);padding:10px 12px}
+  .row.prod{grid-template-columns:110px 1fr auto;align-items:start}
+  .row.look{grid-template-columns:70px 1fr auto}
+  .row .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .row .grid .wide{grid-column:1/-1}
+  .thumb{width:64px;height:64px;background:radial-gradient(circle at 50% 38%,#4a382c,#261b16);display:grid;place-items:center;overflow:hidden;position:relative}
+  .thumb img{max-height:100%;max-width:100%;object-fit:contain}
+  .row.prod .thumb{width:110px;height:110px}
+  .row.prod .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .missing{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--bad);text-align:center;padding:4px}
+  .mini{width:70px;height:110px;position:relative;background:radial-gradient(circle at 50% 38%,#4a382c,#261b16)}
+  .mini .t{position:absolute;left:12%;width:76%;top:4%;z-index:2}
+  .mini .p{position:absolute;left:20.8%;width:58.4%;top:31%}
+  .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .ico{width:34px;height:34px;border:1px solid var(--hair);display:grid;place-items:center;font-size:14px;color:var(--cream);transition:border-color .2s,color .2s}
+  .ico:hover{border-color:var(--templado-2);color:var(--templado-2)}
+  .ico.del:hover{border-color:var(--bad);color:var(--bad)}
+  .ico[disabled]{opacity:.25;cursor:default}
+  .file{position:relative;overflow:hidden;cursor:pointer}
+  .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .file:focus-within{outline:1px solid var(--templado-2);outline-offset:3px}
+  .add{margin-top:12px}
+  .used{font-size:11px;color:var(--topo)}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:9.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--topo);text-align:left;padding:0 8px 8px}
+  td{padding:6px 8px;border-top:1px solid var(--hair)}
+  td:last-child{width:1%;white-space:nowrap}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:50;max-width:calc(100% - 32px);
+    background:var(--ivory);color:var(--rico);padding:12px 20px;font-size:13px;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .3s,transform .3s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:var(--bad)}
+
+  @media (max-width:700px){
+    .top .in{padding:12px 16px;gap:10px}
+    .status{order:3;width:100%;margin-left:0}
+    .top .btn{padding:9px 12px}
+    .tabs{padding:0 12px}
+    main{padding:22px 14px 100px}
+    h1{font-size:32px}
+    .card{padding:18px 14px}
+    .row,.row.prod,.row.look{grid-template-columns:1fr}
+    .row .acts{justify-content:flex-start}
+    .row.prod .thumb{width:100%;height:180px}
+    .chips .lbl{width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">IVORY<i>.</i><small>Panel de administración</small></div>
+    <span class="status" id="status" role="status">Todo guardado</span>
+    <a class="btn" href="index.html" target="_blank" rel="noopener">Ver catálogo</a>
+    <button type="button" class="btn gold" id="save">Guardar cambios</button>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Secciones del panel"></nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="alert"></div>
+
+<script src="datos.js"></script>
+<script>
+/* =====================================================================
+   IVORY — Panel de administración
+   - Cada cambio se guarda como borrador en este navegador (el catálogo lo muestra como vista previa).
+   - «Guardar cambios» escribe datos.js (y las fotos nuevas) en la carpeta del catálogo.
+     En navegadores sin acceso a carpetas, descarga datos.js para reemplazarlo a mano.
+   ===================================================================== */
+const KEY = 'ivory-admin-borrador';
+const FOLDERS = { sueter: 'img/prendas', cargo: 'img/pantalones', accesorios: 'img/accesorios', perfumes: 'img/perfumes' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
+const uniqueId = (name, list) => { const b = slug(name); let id = b, n = 2; while (list.some(x => x.id === id)) id = `${b}-${n++}`; return id; };
+
+let D, dirty = false, tab = 'stock';
+try { const b = localStorage.getItem(KEY); D = b ? JSON.parse(b) : clone(window.IVORY_DATOS); dirty = !!b; }
+catch (e) { D = clone(window.IVORY_DATOS); }
+normalize();
+
+function normalize() {
+  D.whatsapp ??= '';
+  for (const P of Object.values(D.prendas)) {
+    P.agotado = !!P.agotado; P.tallasAgotadas ||= []; P.colors ||= [];
+    P.colors.forEach(c => c.agotado = !!c.agotado);
+  }
+  for (const k of ['looks', 'accesorios', 'perfumes', 'packs']) D[k] ||= [];
+  [...D.accesorios, ...D.perfumes].forEach(p => p.agotado = !!p.agotado);
+}
+
+/* ---------- ruta "a.b.0.c" dentro de D ---------- */
+const parts = p => p.split('.');
+const get = p => parts(p).reduce((o, k) => o?.[k], D);
+function set(p, v) { const ks = parts(p), last = ks.pop(); ks.reduce((o, k) => o[k], D)[last] = v; }
+
+/* ---------- borrador y estado ---------- */
+function changed(rerender = false) {
+  dirty = true;
+  try { localStorage.setItem(KEY, JSON.stringify(D)); }
+  catch (e) { toast('Las fotos nuevas son pesadas para la vista previa. Pulsa «Guardar cambios» para no perderlas.', true); }
+  if (rerender) render(); else paintStatus();
+}
+function paintStatus() {
+  const s = $('#status');
+  s.classList.toggle('dirty', dirty);
+  s.textContent = dirty ? 'Cambios sin guardar' : 'Todo guardado';
+  paintTabs();
+}
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+let tt;
+function toast(msg, err = false) {
+  const t = $('#toast'); t.textContent = msg; t.classList.toggle('err', err); t.classList.add('on');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 4200);
+}
+
+/* ---------- conteo de agotados ---------- */
+function outCount() {
+  let n = 0;
+  for (const P of Object.values(D.prendas)) n += P.agotado ? 1 : P.colors.filter(c => c.agotado).length + P.tallasAgotadas.length;
+  return n + [...D.accesorios, ...D.perfumes].filter(p => p.agotado).length;
+}
+
+/* =====================================================================
+   PESTAÑAS
+   ===================================================================== */
+const TABS = [
+  ['stock', 'Agotados'], ['ropa', 'Ropa'], ['looks', 'Looks'],
+  ['accesorios', 'Accesorios'], ['perfumes', 'Perfumes'], ['packs', 'Ofertas'], ['ajustes', 'Ajustes'],
+];
+function paintTabs() {
+  const n = outCount();
+  $('#tabs').innerHTML = TABS.map(([id, name]) =>
+    `<button type="button" data-tab="${id}" class="${tab === id ? 'on' : ''}" aria-current="${tab === id}">${name}${id === 'stock' && n ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+}
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab; location.hash = tab; render(); scrollTo(0, 0);
+});
+
+const stateBtn = (path, out, big = '') =>
+  `<button type="button" class="state ${out ? 'out' : ''} ${big}" data-act="flip" data-path="${path}" aria-pressed="${out}" title="Cambiar disponibilidad">${out ? 'Agotado' : 'Disponible'}</button>`;
+const imgOr = (src, alt = '') => src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : '<span class="missing">Falta foto</span>';
+const fileBtn = (path, folder, id, label = 'Cambiar foto') =>
+  `<label class="btn sm file">${label}<input type="file" accept="image/*" data-act="img" data-path="${path}" data-folder="${folder}" data-id="${esc(id)}"></label>`;
+const moveBtns = (list, i, n) =>
+  `<button type="button" class="ico" data-act="move" data-list="${list}" data-i="${i}" data-d="-1" aria-label="Subir" ${i === 0 ? 'disabled' : ''}>↑</button>
+   <button type="button" class="ico" data-act="move" data-list="${list}" data-i="${i}" data-d="1" aria-label="Bajar" ${i === n - 1 ? 'disabled' : ''}>↓</button>
+   <button type="button" class="ico del" data-act="del" data-list="${list}" data-i="${i}" aria-label="Eliminar">✕</button>`;
+
+const VIEWS = {
+  /* ---------- AGOTADOS: todo en un solo lugar ---------- */
+  stock() {
+    const ropa = Object.entries(D.prendas).map(([k, P]) => `
+      <div class="avail">
+        <div class="avail-h"><b>${esc(P.label)}<small>${P.agotado ? 'Todo agotado' : 'Toca un color o talla para marcarlo agotado'}</small></b>
+          <button type="button" class="state big ${P.agotado ? 'out' : ''}" data-act="flip" data-path="prendas.${k}.agotado" aria-pressed="${P.agotado}">${P.agotado ? 'Toda la prenda agotada' : 'Prenda disponible'}</button></div>
+        <div class="chips"><span class="lbl">Tallas</span>${P.sizes.map(t => {
+          const off = P.tallasAgotadas.includes(t);
+          return `<button type="button" class="chip ${off ? 'off' : ''}" data-act="size" data-kind="${k}" data-v="${esc(t)}" aria-pressed="${off}" ${P.agotado ? 'disabled' : ''} title="${off ? 'Agotada' : 'Disponible'}">${esc(t)}</button>`;
+        }).join('')}</div>
+        <div class="chips"><span class="lbl">Colores</span>${P.colors.map((c, i) =>
+          `<button type="button" class="chip ${c.agotado ? 'off' : ''}" data-act="flip" data-path="prendas.${k}.colors.${i}.agotado" aria-pressed="${c.agotado}" ${P.agotado ? 'disabled' : ''} title="${c.agotado ? 'Agotado' : 'Disponible'}">${c.img ? `<img src="${esc(c.img)}" alt="">` : ''}${esc(c.name)}</button>`).join('')}</div>
+      </div>`).join('');
+    const tiles = (list, key) => list.length ? `<div class="tiles">${list.map((p, i) => `
+      <div class="tile ${p.agotado ? 'out' : ''}">${p.img ? `<img src="${esc(p.img)}" alt="">` : ''}<span class="nm">${esc(p.name)}</span>${stateBtn(`${key}.${i}.agotado`, p.agotado)}</div>`).join('')}</div>`
+      : '<p class="hint">No hay productos.</p>';
+    return `
+      <div class="lead"><div><h1>Control de <em>agotados.</em></h1>
+        <p>Marca aquí lo que ya no tienes. En el catálogo se muestra con la etiqueta «Agotado» y no se puede pedir; los looks y ofertas se ajustan solos.</p></div>
+        <button type="button" class="btn" data-act="allIn">Marcar todo disponible</button></div>
+      <section class="card"><header><h2>Ropa</h2></header>${ropa}</section>
+      <section class="card"><header><h2>Accesorios</h2></header>${tiles(D.accesorios, 'accesorios')}</section>
+      <section class="card"><header><h2>Perfumes</h2></header>${tiles(D.perfumes, 'perfumes')}</section>`;
+  },
+
+  /* ---------- ROPA: nombres, precios, tallas y colores ---------- */
+  ropa() {
+    return `<div class="lead"><div><h1>Las <em>prendas.</em></h1>
+      <p>Cambia nombre, precio, tallas y colores. Para la foto de un color usa una imagen PNG sin fondo, de frente, igual que las actuales.</p></div></div>
+      ${Object.entries(D.prendas).map(([k, P]) => `
+      <section class="card">
+        <header><h2>${esc(P.label)}</h2>${stateBtn(`prendas.${k}.agotado`, P.agotado, 'big')}</header>
+        <div class="fields">
+          <label class="f">Nombre<input type="text" data-path="prendas.${k}.label" value="${esc(P.label)}"></label>
+          <label class="f">Nombre corto<input type="text" data-path="prendas.${k}.short" value="${esc(P.short)}"></label>
+          <label class="f">Precio (S/)<input type="number" min="0" step="1" data-type="num" data-path="prendas.${k}.price" value="${esc(P.price)}"></label>
+          <label class="f">Tallas (separadas por coma)<input type="text" data-type="list" data-path="prendas.${k}.sizes" value="${esc(P.sizes.join(', '))}"></label>
+        </div>
+        <h3>Colores (${P.colors.length})</h3>
+        <div class="rows">${P.colors.map((c, i) => {
+          const used = D.looks.filter(l => l[k] === c.id).length;
+          return `<div class="row">
+            <div class="thumb">${imgOr(c.img, c.name)}</div>
+            <div class="grid">
+              <label class="f">Nombre del color<input type="text" data-path="prendas.${k}.colors.${i}.name" value="${esc(c.name)}"></label>
+              <span class="used">${used ? `Se usa en ${used} ${used === 1 ? 'look' : 'looks'}` : 'No está en ningún look'}</span>
+            </div>
+            <div class="acts">${fileBtn(`prendas.${k}.colors.${i}.img`, k, c.id)}${stateBtn(`prendas.${k}.colors.${i}.agotado`, c.agotado)}
+              <button type="button" class="ico del" data-act="delColor" data-kind="${k}" data-i="${i}" aria-label="Eliminar color ${esc(c.name)}">✕</button></div>
+          </div>`;
+        }).join('')}</div>
+        <button type="button" class="btn sm add" data-act="addColor" data-kind="${k}">+ Agregar color</button>
+      </section>`).join('')}`;
+  },
+
+  /* ---------- LOOKS ---------- */
+  looks() {
+    const opts = (k, v) => D.prendas[k].colors.map(c => `<option value="${esc(c.id)}" ${c.id === v ? 'selected' : ''}>${esc(c.name)}${c.agotado || D.prendas[k].agotado ? ' (agotado)' : ''}</option>`).join('');
+    const im = (k, id) => D.prendas[k].colors.find(c => c.id === id)?.img || '';
+    return `<div class="lead"><div><h1>Los <em>looks.</em></h1>
+      <p>Cada look combina un color de ${esc(D.prendas.sueter.short.toLowerCase())} con uno de ${esc(D.prendas.cargo.short.toLowerCase())}. El orden de aquí es el orden del catálogo.</p></div>
+      <button type="button" class="btn" data-act="addLook">+ Nuevo look</button></div>
+      <section class="card"><div class="rows">${D.looks.map((l, i) => `
+        <div class="row look">
+          <div class="mini">${im('sueter', l.sueter) ? `<img class="t" src="${esc(im('sueter', l.sueter))}" alt="">` : ''}${im('cargo', l.cargo) ? `<img class="p" src="${esc(im('cargo', l.cargo))}" alt="">` : ''}</div>
+          <div class="grid">
+            <label class="f">Nombre del look<input type="text" data-path="looks.${i}.name" value="${esc(l.name)}"></label>
+            <label class="f">${esc(D.prendas.sueter.short)}<select data-path="looks.${i}.sueter">${opts('sueter', l.sueter)}</select></label>
+            <label class="f">${esc(D.prendas.cargo.short)}<select data-path="looks.${i}.cargo">${opts('cargo', l.cargo)}</select></label>
+          </div>
+          <div class="acts">${moveBtns('looks', i, D.looks.length)}</div>
+        </div>`).join('') || '<p class="hint">No hay looks. La sala de looks se ocultará en el catálogo.</p>'}</div></section>`;
+  },
+
+  accesorios() { return productView('accesorios', 'Acce<em>sorios.</em>'); },
+  perfumes() { return productView('perfumes', 'Per<em>fumes.</em>'); },
+
+  /* ---------- OFERTAS (packs) ---------- */
+  packs() {
+    return `<div class="lead"><div><h1>Las <em>ofertas.</em></h1>
+      <p>Precios por cantidad de la sección «Llévate más, paga menos». «Destacado» pinta la opción en dorado.</p></div></div>
+      ${D.packs.map((pk, p) => `
+      <section class="card">
+        <header><h2>${esc(D.prendas[pk.prenda]?.label || pk.prenda)}</h2></header>
+        <div class="fields">
+          <label class="f">Nombre en el mensaje<input type="text" data-path="packs.${p}.name" value="${esc(pk.name)}"></label>
+          <label class="f">Singular<input type="text" data-path="packs.${p}.unit.0" value="${esc(pk.unit[0])}"></label>
+          <label class="f">Plural<input type="text" data-path="packs.${p}.unit.1" value="${esc(pk.unit[1])}"></label>
+        </div>
+        <h3>Precios</h3>
+        <table><thead><tr><th>Cantidad</th><th>Total (S/)</th><th>Etiqueta</th><th>Destacado</th><th></th></tr></thead><tbody>
+        ${pk.tiers.map((t, i) => `<tr>
+          <td><input type="number" min="1" step="1" data-type="num" data-path="packs.${p}.tiers.${i}.n" value="${esc(t.n)}" aria-label="Cantidad"></td>
+          <td><input type="number" min="0" step="1" data-type="num" data-path="packs.${p}.tiers.${i}.total" value="${esc(t.total)}" aria-label="Total"></td>
+          <td><input type="text" data-path="packs.${p}.tiers.${i}.tag" value="${esc(t.tag || '')}" placeholder="Opcional" aria-label="Etiqueta"></td>
+          <td><button type="button" class="chip ${t.best ? '' : 'off'}" style="text-decoration:none" data-act="flip" data-path="packs.${p}.tiers.${i}.best" aria-pressed="${!!t.best}">${t.best ? 'Sí' : 'No'}</button></td>
+          <td><button type="button" class="ico del" data-act="del" data-list="packs.${p}.tiers" data-i="${i}" aria-label="Quitar precio">✕</button></td>
+        </tr>`).join('')}</tbody></table>
+        <button type="button" class="btn sm add" data-act="addTier" data-i="${p}">+ Agregar precio</button>
+      </section>`).join('')}`;
+  },
+
+  /* ---------- AJUSTES ---------- */
+  ajustes() {
+    return `<div class="lead"><div><h1><em>Ajustes.</em></h1></div></div>
+      <section class="card"><header><h2>WhatsApp de ventas</h2></header>
+        <div class="fields"><label class="f">Número con código de país (Perú: 51 + 9 dígitos)<input type="tel" inputmode="numeric" data-path="whatsapp" value="${esc(D.whatsapp)}" placeholder="51987654321"></label></div>
+        <p class="hint">Si lo dejas vacío, WhatsApp abre el mensaje y el cliente elige a quién enviarlo.</p></section>
+      <section class="card"><header><h2>Deshacer</h2></header>
+        <p class="hint">Descarta todo lo que no has guardado y vuelve a cargar lo que hay en datos.js.</p>
+        <button type="button" class="btn add" data-act="discard">Descartar cambios sin guardar</button></section>
+      <section class="card"><header><h2>Copia de los datos</h2></header>
+        <p class="hint">Descarga datos.js con el estado actual del panel (útil como respaldo o si tu navegador no permite guardar en la carpeta).</p>
+        <button type="button" class="btn add" data-act="download">Descargar datos.js</button></section>`;
+  },
+};
+
+function productView(key, title) {
+  const list = D[key];
+  return `<div class="lead"><div><h1>${title}</h1>
+    <p>Deja el precio vacío para que aparezca «Consultar». Las fotos se ven mejor cuadradas o verticales.</p></div>
+    <button type="button" class="btn" data-act="addProd" data-list="${key}">+ Nuevo producto</button></div>
+    <section class="card"><div class="rows">${list.map((p, i) => `
+      <div class="row prod">
+        <div class="thumb">${imgOr(p.img, p.name)}</div>
+        <div class="grid">
+          <label class="f">Nombre<input type="text" data-path="${key}.${i}.name" value="${esc(p.name)}"></label>
+          <label class="f">Detalle<input type="text" data-path="${key}.${i}.detail" value="${esc(p.detail)}"></label>
+          <label class="f">Precio (S/)<input type="number" min="0" step="1" data-type="numOrNull" data-path="${key}.${i}.price" value="${p.price ?? ''}" placeholder="Consultar"></label>
+          <label class="f wide">Descripción<textarea data-path="${key}.${i}.desc" rows="2">${esc(p.desc)}</textarea></label>
+        </div>
+        <div class="acts">${fileBtn(`${key}.${i}.img`, key, p.id)}${stateBtn(`${key}.${i}.agotado`, p.agotado)}${moveBtns(key, i, list.length)}</div>
+      </div>`).join('') || '<p class="hint">No hay productos. Esta sala se ocultará en el catálogo.</p>'}</div></section>`;
+}
+
+/* ---------- pintar conservando el foco ---------- */
+const fkey = el => el && [el.dataset.act, el.dataset.path, el.dataset.kind, el.dataset.list, el.dataset.i, el.dataset.v, el.dataset.d, el.dataset.tab].join('|');
+function render() {
+  const k = fkey(document.activeElement);
+  $('#main').innerHTML = VIEWS[tab]();
+  paintStatus();
+  if (k && k !== '|||||||') [...document.querySelectorAll('#main button, #main input, #main select, #main textarea')].find(el => fkey(el) === k)?.focus();
+}
+
+/* =====================================================================
+   EDICIÓN
+   ===================================================================== */
+function parse(el) {
+  const v = el.value, t = el.dataset.type;
+  if (t === 'num') { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+  if (t === 'numOrNull') { if (v.trim() === '') return null; const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
+  if (t === 'list') return [...new Set(v.split(',').map(s => s.trim()).filter(Boolean))];
+  return v;
+}
+$('#main').addEventListener('input', e => {
+  const el = e.target;
+  if (!el.dataset.path || el.type === 'file' || el.tagName === 'SELECT' || el.dataset.type === 'list') return;
+  set(el.dataset.path, parse(el)); changed();
+});
+$('#main').addEventListener('change', async e => {
+  const el = e.target;
+  if (el.dataset.act === 'img') return setImage(el);
+  if (el.tagName === 'SELECT') { set(el.dataset.path, el.value); return changed(true); }
+  if (el.dataset.type === 'list') {
+    const sizes = parse(el);
+    if (!sizes.length) { toast('Pon al menos una talla.', true); return render(); }
+    set(el.dataset.path, sizes);
+    const P = get(el.dataset.path.replace(/\.sizes$/, ''));
+    P.tallasAgotadas = P.tallasAgotadas.filter(t => sizes.includes(t));
+    changed(true);
+  }
+});
+
+$('#main').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
+  const { act, path, kind, list, v } = b.dataset, i = +b.dataset.i;
+  switch (act) {
+    case 'flip': set(path, !get(path)); break;
+    case 'size': {
+      const P = D.prendas[kind], a = P.tallasAgotadas;
+      P.tallasAgotadas = a.includes(v) ? a.filter(t => t !== v) : [...a, v];
+      if (P.tallasAgotadas.length === P.sizes.length) toast('Todas las tallas están agotadas: la prenda se mostrará como agotada.');
+      break;
+    }
+    case 'allIn':
+      if (!confirm('¿Marcar todos los productos, colores y tallas como disponibles?')) return;
+      for (const P of Object.values(D.prendas)) { P.agotado = false; P.tallasAgotadas = []; P.colors.forEach(c => c.agotado = false); }
+      [...D.accesorios, ...D.perfumes].forEach(p => p.agotado = false);
+      break;
+    case 'move': {
+      const arr = get(list), j = i + +b.dataset.d; if (j < 0 || j >= arr.length) return;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      break;
+    }
+    case 'del': {
+      const arr = get(list), it = arr[i];
+      if (!confirm(`¿Eliminar ${it?.name ? `«${it.name}»` : 'esta fila'}? Lo puedes recuperar con «Descartar cambios» mientras no guardes.`)) return;
+      arr.splice(i, 1);
+      break;
+    }
+    case 'addColor': {
+      const P = D.prendas[kind], name = prompt('Nombre del nuevo color:', ''); if (!name?.trim()) return;
+      P.colors.push({ id: uniqueId(name, P.colors), name: name.trim(), img: '', agotado: false });
+      toast('Color agregado. Ahora súbele su foto con «Cambiar foto».');
+      break;
+    }
+    case 'delColor': {
+      const P = D.prendas[kind], c = P.colors[i];
+      if (P.colors.length === 1) return toast('La prenda necesita al menos un color.', true);
+      const used = D.looks.filter(l => l[kind] === c.id);
+      if (!confirm(`¿Eliminar el color «${c.name}»?${used.length ? `\nSe usa en: ${used.map(l => l.name).join(', ')}. Esos looks pasarán al color «${P.colors.find(x => x !== c).name}».` : ''}`)) return;
+      P.colors.splice(i, 1);
+      used.forEach(l => l[kind] = P.colors[0].id);
+      break;
+    }
+    case 'addLook':
+      D.looks.push({ name: 'Nuevo look', sueter: D.prendas.sueter.colors[0].id, cargo: D.prendas.cargo.colors[0].id });
+      requestAnimationFrame(() => scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+      break;
+    case 'addProd': {
+      const arr = D[list], name = prompt('Nombre del nuevo producto:', ''); if (!name?.trim()) return;
+      arr.push({ id: uniqueId(name, arr), name: name.trim(), detail: '', price: null, img: '', agotado: false, desc: '' });
+      toast('Producto agregado al final. Súbele su foto con «Cambiar foto».');
+      requestAnimationFrame(() => scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }));
+      break;
+    }
+    case 'addTier': {
+      const t = D.packs[i].tiers, last = t[t.length - 1];
+      t.push({ n: (last?.n || 0) + 1, total: last?.total || 0, tag: '' });
+      break;
+    }
+    case 'discard':
+      if (!confirm('¿Descartar todos los cambios sin guardar?')) return;
+      localStorage.removeItem(KEY); D = clone(window.IVORY_DATOS); normalize(); dirty = false; render(); toast('Cambios descartados.');
+      return;
+    case 'download': download(); return;
+    default: return;
+  }
+  changed(true);
+});
+
+/* ---------- fotos: se reducen y se guardan como borrador hasta pulsar «Guardar» ---------- */
+async function setImage(el) {
+  const file = el.files[0]; if (!file) return;
+  if (!file.type.startsWith('image/')) return toast('Ese archivo no es una imagen.', true);
+  try {
+    const bmp = await createImageBitmap(file);
+    const keepAlpha = /png|webp|gif/.test(file.type), max = keepAlpha ? 1000 : 1400;
+    const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    set(el.dataset.path, c.toDataURL(keepAlpha ? 'image/png' : 'image/jpeg', .88));
+    changed(true);
+    toast('Foto lista. Se guardará en la carpeta del catálogo al pulsar «Guardar cambios».');
+  } catch (err) { toast('No se pudo leer la imagen.', true); }
+}
+
+/* =====================================================================
+   GUARDAR
+   ===================================================================== */
+const fileText = () => `/* =====================================================================
+   IVORY — Datos del catálogo
+   Este archivo lo escribe el panel de administración (admin.html).
+   Puedes editarlo a mano, pero es más fácil hacerlo desde el panel.
+   ===================================================================== */
+window.IVORY_DATOS = ${JSON.stringify(D, null, 2)};
+`;
+
+function download() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([fileText()], { type: 'text/javascript' }));
+  a.download = 'datos.js'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('Descargado. Reemplaza el datos.js de la carpeta del catálogo por este archivo.');
+}
+
+// Recordar la carpeta elegida entre visitas (IndexedDB)
+const idb = (mode, fn) => new Promise((res, rej) => {
+  const r = indexedDB.open('ivory-admin', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('kv');
+  r.onerror = () => rej(r.error);
+  r.onsuccess = () => { const tx = r.result.transaction('kv', mode), q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(q.result); tx.onerror = () => rej(tx.error); };
+});
+const savedDir = () => idb('readonly', s => s.get('dir')).catch(() => null);
+const rememberDir = h => idb('readwrite', s => s.put(h, 'dir')).catch(() => {});
+
+async function folder() {
+  let dir = await savedDir();
+  if (dir && (await dir.queryPermission({ mode: 'readwrite' })) !== 'granted'
+      && (await dir.requestPermission({ mode: 'readwrite' })) !== 'granted') dir = null;
+  if (dir) return dir;
+  toast('Elige la carpeta del catálogo (la que tiene index.html y datos.js).');
+  dir = await showDirectoryPicker({ id: 'ivory-catalogo', mode: 'readwrite' });
+  try { await dir.getFileHandle('index.html'); } catch (e) { throw new Error('Esa carpeta no es la del catálogo: debe contener index.html.'); }
+  await rememberDir(dir);
+  return dir;
+}
+async function writeFile(dir, path, data) {
+  const ps = path.split('/'), name = ps.pop();
+  for (const p of ps) dir = await dir.getDirectoryHandle(p, { create: true });
+  const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+  await w.write(data); await w.close();
+}
+
+$('#save').addEventListener('click', async () => {
+  if (!window.showDirectoryPicker) return download();
+  const btn = $('#save'); btn.disabled = true; btn.textContent = 'Guardando…';
+  try {
+    const dir = await folder();
+    // 1) Las fotos nuevas se convierten en archivos dentro de img/
+    const refs = [];
+    for (const [k, P] of Object.entries(D.prendas)) P.colors.forEach(c => refs.push([c, FOLDERS[k] || 'img/prendas', 'png']));
+    for (const key of ['accesorios', 'perfumes']) D[key].forEach(p => refs.push([p, FOLDERS[key], 'jpg']));
+    for (const [obj, dirPath] of refs) {
+      if (!obj.img?.startsWith('data:')) continue;
+      const blob = await (await fetch(obj.img)).blob();
+      const path = `${dirPath}/${obj.id}-${Date.now().toString(36)}.${blob.type === 'image/png' ? 'png' : 'jpg'}`;
+      await writeFile(dir, path, blob);
+      obj.img = path;
+    }
+    // 2) datos.js
+    await writeFile(dir, 'datos.js', fileText());
+    window.IVORY_DATOS = clone(D);
+    localStorage.removeItem(KEY); dirty = false; render();
+    toast('Guardado. Actualiza el catálogo para ver los cambios; si lo tienes en internet, sube la carpeta.');
+  } catch (err) {
+    if (err.name !== 'AbortError') toast(err.message || 'No se pudo guardar.', true);
+  } finally { btn.disabled = false; btn.textContent = 'Guardar cambios'; }
+});
+
+/* ---------- inicio ---------- */
+const h = location.hash.slice(1); if (VIEWS[h]) tab = h;
+render();
+if (dirty) toast('Tienes cambios sin guardar de la última vez.');
+</script>
+</body>
+</html>

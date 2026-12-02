@@ -1,0 +1,13 @@
+Fotos de accesorios y perfumes: Unsplash (https://unsplash.com), Licencia Unsplash — uso comercial gratuito, sin atribución obligatoria.
+accesorios/cinturon.jpg   https://unsplash.com/photos/tRu15nFN3Pw
+accesorios/billetera.jpg  https://unsplash.com/photos/LBKDJI8Ernw
+accesorios/reloj.jpg      https://unsplash.com/photos/R43_tQDLWMo
+accesorios/lentes.jpg     https://unsplash.com/photos/lSl94SZHRgA
+accesorios/gorra.jpg      https://unsplash.com/photos/2loKxdi6Hmo
+accesorios/cadena.jpg     https://unsplash.com/photos/aW6unMK5l2E
+perfumes/perfume-1.jpg    https://unsplash.com/photos/iDDGJt3veps
+perfumes/perfume-2.jpg    https://unsplash.com/photos/q7zUMO9sDsw
+perfumes/perfume-3.jpg    https://unsplash.com/photos/j1vg92xdoX4
+perfumes/perfume-4.jpg    https://unsplash.com/photos/vf6DtLlwjTk
+perfumes/perfume-5.jpg    https://unsplash.com/photos/MDMrNFnyFQk
+perfumes/perfume-6.jpg    https://unsplash.com/photos/FoUETBpb6mY

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IVORY — Catálogo Otoño · Invierno 2026</title>
+<meta name="description" content="Catálogo IVORY: looks, accesorios y perfumes. Elige tus tallas y haz tu pedido con atención personalizada por WhatsApp.">
+<meta name="theme-color" content="#1a1210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2eb; --bone:#ede7dd; --card:#e7e0d4; --white:#fbf9f5;
+    --ink:#16130f; --ink-2:#3d3730; --muted:#8c8378; --line:rgba(22,19,15,.1); --line-2:rgba(22,19,15,.18);
+    --gold:#a9834c; --gold-2:#c9a66b;
+    --gold-grad:linear-gradient(100deg,#8a6430 0%,#c9a66b 38%,#ecd6ab 50%,#b8915a 66%,#8a6430 100%);
+    --display:"Cormorant Garamond",Georgia,serif;
+    --mark:"Bodoni Moda",Didot,Georgia,serif;
+    --sans:"Jost",system-ui,sans-serif;
+    --gutter:clamp(18px,3.6vw,56px);
+    --panel:clamp(330px,27vw,410px);
+    --lh:min(48vh,480px);
+    --hdr:96px;                     /* barra de avisos + cabecera */
+    --ease:cubic-bezier(.2,.7,.1,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  section[id]{scroll-margin-top:var(--hdr)}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+  .eyebrow{font-size:10px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 26px;background:var(--ink);color:var(--white);
+    font-size:10.5px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;transition:background .35s,color .35s,border-color .35s}
+  .btn:hover{background:#000}
+  .btn .arr{width:22px;height:1px;background:var(--gold-2);position:relative;transition:width .35s var(--ease)}
+  .btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--gold-2);border-right:1px solid var(--gold-2);transform:rotate(45deg)}
+  .btn:hover .arr{width:32px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+  .btn.ghost:hover{border-color:var(--ink)}
+  .btn.ghost .arr,.btn.ghost .arr::after{border-color:var(--ink);background:var(--ink)}
+  .btn.ghost .arr::after{background:none}
+
+  /* =========================================================
+     INTRO (portada IVORY) — la única entrada al catálogo
+     ========================================================= */
+  .seq{--s-ivory:#f3ece2;--s-muted:#a2958a;--s-gold:#b8873f;
+    position:relative;height:460vh;background:#1a1210;color:var(--s-ivory)}
+  .seq-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1d1d1d}
+  .seq-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .seq-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:center;padding:22px var(--gutter);background:linear-gradient(rgba(10,6,5,.5),transparent)}
+  .seq-mark{font-family:var(--mark);font-size:24px;letter-spacing:.16em}
+  .seq-mark i{color:var(--gold-2);font-style:normal}
+  .seq-layer{position:absolute;inset:0;display:flex;pointer-events:none;padding:0 var(--gutter);opacity:0;will-change:opacity,transform}
+  .l-intro{align-items:flex-end;justify-content:space-between;padding-bottom:7vh}
+  .l-intro h1{font-family:var(--display);font-weight:300;font-size:clamp(34px,5vw,72px);line-height:1.02;margin:0;max-width:11ch}
+  .l-intro h1 em{font-style:italic}
+  .cue{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--s-muted)}
+  .cue i{display:block;width:1px;height:54px;background:var(--s-ivory);animation:cue 2.2s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .l-phrase{align-items:center;justify-content:flex-start}
+  .l-phrase p{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(30px,4.2vw,60px);line-height:1.1;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .l-final{align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:28px}
+  .l-final .s-eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--s-muted)}
+  .l-final h2{font-family:var(--display);font-weight:300;font-size:clamp(44px,8vw,120px);line-height:.95;margin:0}
+  .l-final h2 em{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .l-final.on{pointer-events:auto}
+  .s-btn{display:inline-flex;align-items:center;gap:14px;padding:18px 34px;border:1px solid rgba(217,183,124,.6);color:var(--s-ivory);font-size:11px;letter-spacing:.32em;text-transform:uppercase;transition:background .35s,color .35s}
+  .s-btn:hover{background:var(--s-ivory);color:#1a1210}
+  .s-btn .arr{width:26px;height:1px;background:currentColor;position:relative}
+  .s-btn .arr::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg)}
+  .chapters{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;align-items:flex-end;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;margin:0;padding:0}
+  .chapters li{list-style:none;display:flex;align-items:center;gap:12px;color:var(--s-muted);transition:color .4s}
+  .chapters li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .4s var(--ease)}
+  .chapters li.on{color:var(--s-ivory)}
+  .chapters li.on::after{width:42px;background:var(--s-gold)}
+  .s-progress{position:absolute;left:0;bottom:0;height:2px;background:var(--gold-grad);width:0}
+
+  /* Puerta: mientras no se pulse «Explorar colección», el catálogo no existe en la página */
+  body.gated #site{display:none}
+  body:not(.gated) #intro{display:none}
+  #site{animation:siteIn 1s var(--ease) both}
+  @keyframes siteIn{from{opacity:0}to{opacity:1}}
+
+  /* =========================================================
+     CABECERA
+     ========================================================= */
+  .topbar{background:var(--ink);color:#d9cfc1;font-size:10px;letter-spacing:.26em;text-transform:uppercase;height:34px;display:flex;align-items:center;justify-content:center;gap:28px;padding:0 var(--gutter);white-space:nowrap;overflow:hidden}
+  .topbar i{width:3px;height:3px;background:var(--gold-2);transform:rotate(45deg);flex:none}
+  .masthead{position:sticky;top:0;z-index:40;background:rgba(246,242,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .masthead .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:62px;padding:0 var(--gutter)}
+  .masthead nav{display:flex;gap:clamp(16px,2vw,32px);font-size:10.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
+  .masthead nav a{position:relative;padding:6px 0}
+  .masthead nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s var(--ease)}
+  .masthead nav a:hover::after,.masthead nav a.on::after{right:0}
+  .brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .brand b{font-family:var(--mark);font-weight:400;font-size:26px;letter-spacing:.18em}
+  .brand b i{color:var(--gold);font-style:normal}
+  .brand small{font-size:8px;letter-spacing:.44em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .masthead .right{justify-self:end;display:flex;align-items:center;gap:18px}
+  .masthead .right .btn{padding:12px 18px;font-size:9.5px}
+
+  /* =========================================================
+     SALAS: Looks, Accesorios, Perfumes
+     ========================================================= */
+  .tryon{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);height:calc(100vh - 62px);height:calc(100svh - 62px);min-height:600px;border-bottom:1px solid var(--line)}
+  .stage{position:relative;overflow:hidden;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+    background:radial-gradient(ellipse 60% 55% at 50% 58%,#fffdf9 0%,var(--paper) 62%,var(--bone) 100%)}
+  .stage::after{content:"";position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(64px,10vh,100px);height:1px;background:var(--line)}
+  .intro{position:absolute;left:var(--gutter);top:clamp(26px,4.4vh,44px);z-index:7;pointer-events:none;max-width:460px}
+  .intro .eyebrow{display:flex;align-items:center;gap:12px}
+  .intro .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+  .intro h1{font-family:var(--display);font-weight:300;font-size:clamp(40px,4.6vw,70px);line-height:.98;margin:14px 0 12px;letter-spacing:-.01em}
+  .intro h1 em{font-style:italic;color:var(--gold)}
+  .intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7;max-width:36ch}
+  .rooms{display:flex;gap:26px;margin-top:22px;pointer-events:auto;border-bottom:1px solid var(--line);padding-bottom:0}
+  .rooms a{cursor:pointer;position:relative;padding:0 0 12px;font-size:10px;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+  .rooms a b{font-family:var(--mark);font-weight:400;font-size:11px;letter-spacing:.06em;margin-right:8px;color:var(--gold)}
+  .rooms a::after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:1px;background:var(--ink);transition:right .35s var(--ease)}
+  .rooms a:hover{color:var(--ink)}
+  .rooms a.on{color:var(--ink)}
+  .rooms a.on::after{right:0}
+  .track{position:absolute;inset:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+  .look{position:absolute;left:50%;bottom:clamp(72px,11vh,112px);height:var(--lh);width:calc(var(--lh) * .376);transform-origin:50% 100%;will-change:transform,filter}
+  .look .shadow{position:absolute;left:-10%;right:-10%;bottom:-14px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),transparent)}
+  .look .wall{position:absolute;inset:0;transform:translate(16%,-2%) skewX(-8deg);filter:blur(14px);opacity:.14}
+  .look .wall img{filter:brightness(0)}
+  .look .pants{position:absolute;left:11.55%;width:76.9%;top:35.9%}
+  .look .top{position:absolute;left:0;width:100%;top:0;z-index:2}
+  .look img{width:100%;pointer-events:none;-webkit-user-drag:none}
+  .card{position:absolute;left:50%;bottom:clamp(72px,11vh,112px);height:calc(var(--lh) * .84);width:calc(var(--lh) * .64);transform-origin:50% 100%;will-change:transform,filter;
+    background:var(--white);padding:10px;box-shadow:0 34px 60px -34px rgba(22,19,15,.45),0 0 0 1px rgba(22,19,15,.05)}
+  .card img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+  .card .shadow{position:absolute;left:-6%;right:-6%;bottom:-18px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.16),transparent)}
+  .card figcaption{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;font-family:var(--display);font-style:italic;font-size:17px;color:var(--ink-2)}
+  .dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);z-index:6;pointer-events:none;
+    opacity:0;transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s}
+  .dot.on{opacity:1}
+  .dot.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(22,19,15,.88)}
+  .dot.big::after{content:"Ver";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold-2);font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+  .footbar{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(22px,3.6vh,34px);z-index:5;display:flex;align-items:center;gap:22px;pointer-events:none}
+  .footbar .num{font-family:var(--mark);font-size:13px;min-width:70px;color:var(--muted)}
+  .footbar .num b{font-weight:400;font-size:22px;color:var(--ink)}
+  .footbar .bar{flex:1;height:1px;background:var(--line);position:relative}
+  .footbar .bar i{position:absolute;top:-1px;height:3px;background:var(--gold);transition:left .2s,width .2s}
+  .footbar .hint{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .h-touch{display:none}
+  @media (hover:none){ .h-desk{display:none} .h-touch{display:inline} .stage{cursor:auto} .dot{display:none} }
+
+  /* panel lateral */
+  .panel{border-left:1px solid var(--line);background:var(--white);display:flex;flex-direction:column;min-height:0;position:relative}
+  .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--gold-grad)}
+  .p-head{padding:28px 28px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line)}
+  .p-head h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;line-height:1.1}
+  .p-head h2 em{font-style:italic;color:var(--gold)}
+  .p-head .eyebrow{white-space:nowrap}
+  .p-list{flex:1;overflow:auto;padding:0 28px}
+  .piece{display:grid;grid-template-columns:82px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+  .piece .thumb{position:relative;aspect-ratio:4/5;background:var(--bone);display:grid;place-items:center;padding:8px}
+  .piece .thumb img{max-height:100%;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.16))}
+  .piece .thumb b{position:absolute;left:7px;top:5px;font-family:var(--mark);font-size:11px;font-weight:400;color:var(--gold)}
+  .piece .eyebrow{font-size:8.5px;letter-spacing:.26em}
+  .piece h3{font-family:var(--display);font-size:19px;font-weight:400;margin:6px 0 4px;line-height:1.2}
+  .piece .pr{font-size:13px;color:var(--ink-2);letter-spacing:.04em}
+  .piece .sizes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .piece .sizes button{min-width:34px;height:30px;padding:0 8px;border:1px solid var(--line-2);font-size:11.5px;letter-spacing:.06em;transition:border-color .2s,background .2s,color .2s}
+  .piece .sizes button:hover{border-color:var(--ink)}
+  .piece .sizes button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .piece .add{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:17px;line-height:1;transition:border-color .2s,transform .35s var(--ease)}
+  .piece .add:hover{border-color:var(--ink)}
+  .piece.out{opacity:.42}
+  .piece.out .add{transform:rotate(45deg)}
+  .p-prod{padding:24px 0}
+  .p-prod .ph{aspect-ratio:4/5;background:var(--bone);overflow:hidden;margin-bottom:20px}
+  .p-prod .ph img{width:100%;height:100%;object-fit:cover}
+  .p-prod h3{font-family:var(--display);font-weight:400;font-size:30px;margin:8px 0 10px;line-height:1.05}
+  .p-prod p{margin:0 0 18px;color:var(--ink-2);font-size:14px;line-height:1.75}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line-2)}
+  .stepper button{width:38px;height:36px;font-size:16px}
+  .stepper span{min-width:30px;text-align:center;font-size:14px}
+  .p-foot{padding:20px 28px 26px;border-top:1px solid var(--line);background:var(--paper)}
+  .p-foot .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .p-foot .row span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .p-foot .row strong{font-family:var(--mark);font-weight:400;font-size:26px}
+  .p-foot small{display:block;color:var(--muted);font-size:11.5px;line-height:1.55;margin-bottom:16px}
+  .p-foot .btn{width:100%}
+  .swap{animation:swapIn .55s var(--ease) both}
+  @keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* =========================================================
+     GARANTÍAS, PRECIOS, PREGUNTAS Y PIE
+     ========================================================= */
+  .assure{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--white)}
+  .assure div{padding:34px var(--gutter) 30px;display:flex;gap:16px;align-items:flex-start}
+  .assure div + div{border-left:1px solid var(--line)}
+  .assure svg{width:26px;height:26px;flex:none;stroke:var(--gold);fill:none;stroke-width:1.1}
+  .assure b{display:block;font-weight:400;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:6px}
+  .assure span{font-size:12.5px;color:var(--muted);line-height:1.55}
+  section.block{padding:clamp(90px,11vw,150px) var(--gutter)}
+  .sec-head{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.8;max-width:42ch;justify-self:end}
+  .title{font-family:var(--display);font-weight:300;font-size:clamp(40px,5vw,76px);line-height:.98;margin:16px 0 0}
+  .title em{font-style:italic;color:var(--gold)}
+  .groups{max-width:1180px;margin:clamp(50px,6vw,80px) auto 0;display:grid;gap:56px}
+  .group h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,34px);margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  .group h3 small{font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tier{position:relative;background:var(--white);border:1px solid var(--line);padding:32px 28px 26px;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+  .tier:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(22,19,15,.4)}
+  .tier.best{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .tier.best .qty,.tier.best .each{color:#b9ae9f}
+  .tier.best .btn{background:var(--gold);color:var(--ink)}
+  .tier.best .btn:hover{background:var(--gold-2)}
+  .tier.best .btn .arr,.tier.best .btn .arr::after{background:var(--ink);border-color:var(--ink)}
+  .tier.best .btn .arr::after{background:none}
+  .tier .tag{position:absolute;top:18px;right:18px;font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;border:1px solid var(--gold);color:var(--gold-2);padding:6px 10px}
+  .tier:not(.best) .tag{color:var(--gold)}
+  .tier .qty{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .tier .amt{font-family:var(--mark);font-weight:400;font-size:clamp(46px,4.4vw,62px);line-height:1;margin:18px 0 8px}
+  .tier .amt small{font-size:.38em;margin-right:6px;vertical-align:.9em}
+  .tier .each{font-size:12px;color:var(--muted)}
+  .tier .btn{margin-top:28px}
+  .faq{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+  .faq .lead p{color:var(--muted);font-size:14px;line-height:1.8;margin:22px 0 28px;max-width:34ch}
+  details{border-top:1px solid var(--line)}
+  details:last-child{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-family:var(--display);font-size:clamp(19px,1.7vw,23px);font-weight:400}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;color:var(--gold);transition:transform .35s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 24px;color:var(--ink-2);line-height:1.8;font-size:14px;max-width:62ch}
+  footer{background:var(--ink);color:#cfc5b7;padding:clamp(60px,8vw,100px) var(--gutter) 30px}
+  footer .grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:50px;border-bottom:1px solid rgba(243,236,226,.12)}
+  footer .brand{align-items:flex-start}
+  footer .brand b{color:var(--white);font-size:34px}
+  footer .brand small{color:#8f8579;margin-top:10px}
+  footer h4{font-weight:400;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-2);margin:6px 0 18px}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:13px}
+  footer ul a:hover,footer button:hover{color:var(--white)}
+  footer .legal{max-width:1180px;margin:26px auto 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#8f8579}
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width:1180px){ .masthead nav a:nth-child(n+4){display:none} .assure{grid-template-columns:1fr 1fr} .assure div:nth-child(3){border-left:0} .assure div:nth-child(n+3){border-top:1px solid var(--line)} }
+  @media (max-width:980px){
+    .masthead nav{display:none}
+    .masthead .in{grid-template-columns:auto 1fr auto}
+    .brand{grid-column:1;align-items:flex-start}
+    .tryon{grid-template-columns:1fr;height:auto;min-height:0}
+    .stage{height:auto;min-height:0}
+    .intro{position:relative;left:auto;top:auto;max-width:none;padding:30px var(--gutter) calc(var(--lh) + 150px)}
+    :root{--lh:min(38svh,370px)}
+    .panel{border-left:0;border-top:1px solid var(--line)}
+    .p-list{overflow:visible}
+    .tiers{grid-template-columns:1fr}
+    .sec-head,.faq{grid-template-columns:1fr}
+    .sec-head p{justify-self:start}
+    footer .grid{grid-template-columns:1fr 1fr}
+    footer .grid > div:first-child{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .seq{height:400vh}
+    .chapters{display:none}
+    .l-intro{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:30px}
+    .topbar span:nth-of-type(n+2),.topbar i{display:none}
+  }
+  @media (max-width:560px){
+    .brand b{font-size:22px}
+    .brand small{display:none}
+    .masthead .right .btn{padding:10px 12px}
+    .masthead .right .btn .lbl{display:none}
+    .intro h1{font-size:34px;margin-top:10px}
+    .intro p{display:none}
+    .rooms{gap:18px;margin-top:14px}
+    .rooms a{font-size:9px;letter-spacing:.18em}
+    .rooms a b{display:none}
+    .footbar .hint{display:none}
+    .piece{grid-template-columns:76px 1fr auto;gap:12px}
+    .p-head,.p-list,.p-foot{padding-left:18px;padding-right:18px}
+    .p-prod .ph{max-width:260px}
+    .assure{grid-template-columns:1fr}
+    .assure div + div{border-left:0;border-top:1px solid var(--line)}
+    footer .grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ .swap,#site{animation:none} .cue i{animation:none} }
+
+  /* =========================================================
+     PALETA DE LA INTRO en toda la página
+     Chocolate profundo (#1a1210 · #231915 · #2e221c), marfil (#f3ece2),
+     topo (#a2958a) y dorado templado (#b8873f → #d9b77c)
+     ========================================================= */
+  :root{
+    --rico:#1a1210; --rico-2:#231915; --rico-3:#2e221c; --rico-4:#3a2b23; --noche:#120c0a;
+    --ivory:#f3ece2; --cream:#e9e0d3; --topo:#a2958a; --topo-2:#76695f;
+    --templado:#b8873f; --templado-2:#d9b77c; --champ:#e8d3ad;
+    --oro:linear-gradient(100deg,#8a6430 0%,#d9b77c 35%,#f1dcb3 50%,#c79a55 68%,#8a6430 100%);
+    --hair:rgba(243,236,226,.12); --hair-2:rgba(217,183,124,.28);
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --line:var(--hair); --line-2:rgba(243,236,226,.22); --muted:var(--topo); --ink:var(--ivory); --ink-2:var(--cream); --gold:var(--templado); --gold-2:var(--templado-2);
+  }
+  body{background:var(--rico);color:var(--ivory)}
+  ::selection{background:var(--templado-2);color:var(--rico)}
+  .eyebrow{color:var(--topo)}
+  :focus-visible{outline-color:var(--templado-2)}
+
+  /* botones */
+  .btn{background:var(--ivory);color:var(--rico)}
+  .btn:hover{background:var(--templado-2);color:var(--rico)}
+  .btn .arr,.btn .arr::after{background:var(--rico);border-color:var(--rico)}
+  .btn .arr::after{background:none}
+  .btn.ghost{background:transparent;color:var(--ivory);border:1px solid rgba(217,183,124,.55)}
+  .btn.ghost:hover{background:var(--ivory);color:var(--rico)}
+  .btn.ghost .arr,.btn.ghost .arr::after{background:currentColor;border-color:currentColor}
+  .btn.ghost .arr::after{background:none}
+  .btn.gold,.p-foot .btn,.tier.best .btn{background:var(--oro);background-size:200% 100%;color:var(--rico);transition:background-position .7s var(--ease)}
+  .btn.gold:hover,.p-foot .btn:hover,.tier.best .btn:hover{background-position:100% 0}
+
+  /* cabecera */
+  .topbar{background:var(--noche);color:var(--templado-2);border-bottom:1px solid var(--hair)}
+  .topbar i{background:var(--templado)}
+  .masthead{background:rgba(26,18,16,.9);border-bottom:1px solid var(--hair)}
+  .masthead nav{color:rgba(243,236,226,.7)}
+  .masthead nav a:hover{color:var(--ivory)}
+  .masthead nav a::after{background:var(--templado-2)}
+  .brand b{color:var(--ivory)}
+  .brand b i{color:var(--templado-2)}
+  .brand small{color:var(--topo-2)}
+  .masthead .right .btn{background:transparent;color:var(--ivory);border:1px solid rgba(217,183,124,.5)}
+  .masthead .right .btn:hover{background:var(--ivory);color:var(--rico)}
+  .masthead .right .btn .arr,.masthead .right .btn .arr::after{background:var(--templado-2);border-color:var(--templado-2)}
+  .masthead .right .btn .arr::after{background:none}
+
+  /* escena: la misma luz cálida de la intro */
+  .tryon{border-bottom:1px solid var(--hair)}
+  .stage{background:
+      radial-gradient(ellipse 46% 58% at 50% 46%,rgba(217,183,124,.26) 0%,rgba(184,135,63,.1) 45%,rgba(184,135,63,0) 72%),
+      radial-gradient(ellipse 80% 60% at 50% 100%,rgba(10,6,5,.55),rgba(10,6,5,0) 70%),
+      linear-gradient(180deg,#2a1e18 0%,#231915 55%,#1d1411 78%,#160f0c 100%)}
+  .stage::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.05;mix-blend-mode:overlay;pointer-events:none;z-index:0}
+  .stage::after{background:linear-gradient(90deg,transparent,rgba(217,183,124,.4),transparent)}
+  .intro .eyebrow{color:var(--topo)}
+  .intro .eyebrow::before{background:var(--templado)}
+  .intro h1{color:var(--ivory)}
+  .intro h1 em{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .intro p{color:var(--topo)}
+  .rooms{border-bottom-color:var(--hair)}
+  .rooms a{color:var(--topo)}
+  .rooms a.on,.rooms a:hover{color:var(--ivory)}
+  .rooms a b{color:var(--templado-2)}
+  .rooms a::after{background:var(--templado-2)}
+  .look .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+  .look .wall{opacity:.22}
+  .look img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+  .look .wall img{filter:brightness(0)}
+  .card{background:var(--rico-3);box-shadow:0 40px 70px -36px rgba(0,0,0,.8),0 0 0 1px rgba(217,183,124,.22)}
+  .card .shadow{background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+  .card figcaption{color:var(--cream)}
+  .dot{background:var(--ivory)}
+  .dot.big{background:rgba(243,236,226,.94)}
+  .dot.big::after{color:var(--rico)}
+  .footbar .num{color:var(--topo)}
+  .footbar .num b{color:var(--ivory)}
+  .footbar .bar{background:var(--hair)}
+  .footbar .bar i{background:var(--oro)}
+  .footbar .hint{color:var(--topo)}
+
+  /* panel lateral */
+  .panel{background:var(--rico-2);color:var(--ivory);border-left:1px solid var(--hair)}
+  .panel::before{background:var(--oro)}
+  .p-head{border-bottom-color:var(--hair)}
+  .p-head h2{color:var(--ivory)}
+  .p-head h2 em{color:var(--templado-2)}
+  .piece{border-bottom-color:var(--hair)}
+  .piece .thumb,.p-prod .ph{background:radial-gradient(circle at 50% 38%,#4a382c,#261b16)}
+  .piece .thumb b{color:var(--templado-2)}
+  .piece h3,.p-prod h3{color:var(--ivory)}
+  .piece .pr{color:var(--templado-2)}
+  .piece .sizes button{border-color:rgba(217,183,124,.3);color:var(--cream)}
+  .piece .sizes button:hover{border-color:var(--templado-2)}
+  .piece .sizes button.on{background:var(--ivory);color:var(--rico);border-color:var(--ivory)}
+  .piece .add{border-color:rgba(217,183,124,.4);color:var(--templado-2)}
+  .piece .add:hover{border-color:var(--templado-2)}
+  .p-prod p{color:var(--topo)}
+  .stepper{border-color:rgba(217,183,124,.32);color:var(--ivory)}
+  .p-foot{background:var(--rico);border-top-color:var(--hair)}
+  .p-foot .row span,.p-foot small{color:var(--topo)}
+  .p-foot .row strong{color:var(--champ)}
+  .p-foot .btn .arr,.p-foot .btn .arr::after,.tier.best .btn .arr,.tier.best .btn .arr::after{background:var(--rico);border-color:var(--rico)}
+  .p-foot .btn .arr::after,.tier.best .btn .arr::after{background:none}
+  .p-list::-webkit-scrollbar{width:6px}
+  .p-list::-webkit-scrollbar-thumb{background:rgba(217,183,124,.25)}
+
+  /* garantías */
+  .assure{background:var(--noche);border-bottom:1px solid var(--hair)}
+  .assure div + div{border-left-color:var(--hair)}
+  .assure b{color:var(--ivory)}
+  .assure span{color:var(--topo)}
+  .assure svg{stroke:var(--templado-2)}
+
+  /* precios */
+  #ofertas{position:relative;background:
+      radial-gradient(ellipse 60% 50% at 50% 0%,rgba(184,135,63,.14),transparent 70%),var(--rico)}
+  #ofertas::before,#preguntas::before{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.04;mix-blend-mode:overlay;pointer-events:none}
+  .title{color:var(--ivory)}
+  .title em{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sec-head p{color:var(--topo)}
+  .group h3{color:var(--ivory);border-bottom-color:var(--hair)}
+  .group h3 small{color:var(--topo)}
+  .tier{background:var(--rico-2);border-color:rgba(217,183,124,.18);color:var(--ivory)}
+  .tier:hover{box-shadow:0 30px 50px -30px rgba(0,0,0,.8)}
+  .tier .qty,.tier .each{color:var(--topo)}
+  .tier .amt{color:var(--ivory)}
+  .tier .btn:not(.ghost){background:var(--ivory);color:var(--rico)}
+  .tier.best{background:var(--rico-3);border-color:rgba(217,183,124,.55);box-shadow:0 0 0 1px rgba(217,183,124,.25) inset}
+  .tier.best .amt{background:var(--oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tier.best .btn{background:var(--oro);background-size:200% 100%;color:var(--rico)}
+  .tier .tag,.tier:not(.best) .tag{border-color:var(--templado);color:var(--templado-2)}
+
+  /* preguntas */
+  #preguntas{background:var(--rico-2)!important;border-top:1px solid var(--hair)!important;position:relative}
+  .faq .lead p{color:var(--topo)}
+  details,details:last-child{border-color:var(--hair)}
+  summary{color:var(--ivory)}
+  summary::after{color:var(--templado-2)}
+  details p{color:var(--topo)}
+
+  /* pie */
+  footer{background:var(--noche);color:var(--topo)}
+  footer .grid{border-bottom-color:var(--hair)}
+  footer h4{color:var(--templado-2)}
+  footer .legal{color:var(--topo-2)}
+
+  /* =========================================================
+     AGOTADO (se controla desde admin.html)
+     ========================================================= */
+  [hidden]{display:none!important}
+  .soldtag{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-6deg);z-index:5;white-space:nowrap;pointer-events:none;
+    padding:8px 16px;background:rgba(18,12,10,.86);border:1px solid var(--templado);color:var(--templado-2);
+    font-size:10px;letter-spacing:.32em;text-transform:uppercase}
+  .card .soldtag{top:46%}
+  .look.sold > img,.card.sold img{filter:grayscale(.85) brightness(.7) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+  .sold-lbl{display:inline-block;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--templado-2);border:1px solid var(--templado);padding:4px 9px}
+  .sold-lbl.big{font-size:11px;padding:10px 16px}
+  .piece.soldout{opacity:.55}
+  .piece.soldout .thumb img{filter:grayscale(1)}
+  .piece .sizes button.no{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+  .piece .sizes button.no:hover{border-color:rgba(217,183,124,.3)}
+  .piece .add[disabled]{opacity:.3;cursor:not-allowed}
+  .group.sold .tier{opacity:.55}
+  .btn.is-off{pointer-events:none;opacity:.6}
+  .preview-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;max-width:calc(100% - 32px);
+    background:var(--templado-2);color:var(--rico);padding:10px 18px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .preview-bar a{text-decoration:underline;margin-left:8px;font-weight:500}
+</style>
+</head>
+<body class="gated">
+
+<!-- INTRO: secuencia de imagen controlada por el scroll. Su botón es la única entrada al catálogo. -->
+<section class="seq" id="intro" aria-label="IVORY — Viste lo extraordinario">
+  <div class="seq-stage">
+    <canvas id="seqCanvas" aria-hidden="true"></canvas>
+    <div class="seq-top"><span class="seq-mark">IVORY<i>.</i></span></div>
+    <div class="seq-layer l-intro" id="lIntro">
+      <h1>Colección<br><em>Otoño · Invierno</em><br>2026</h1>
+      <div class="cue"><span>Desliza</span><i></i></div>
+    </div>
+    <div class="seq-layer l-phrase" id="lPhrase"><p>Una silueta.<br>Una presencia.<br>Una firma.</p></div>
+    <div class="seq-layer l-final" id="lFinal">
+      <span class="s-eyebrow">Estilo que te mueve</span>
+      <h2>Más que ropa,<br><em>una emoción.</em></h2>
+      <button type="button" class="s-btn" id="enter">Explorar colección <span class="arr"></span></button>
+    </div>
+    <ul class="chapters" aria-hidden="true">
+      <li data-at="0">Presencia</li>
+      <li data-at="0.42">Firma</li>
+      <li data-at="0.72">Emoción</li>
+    </ul>
+    <div class="s-progress" id="seqProgress"></div>
+  </div>
+</section>
+
+<div id="site">
+  <div class="topbar" role="note">
+    <span>Colección Otoño · Invierno 2026</span><i></i>
+    <span>Envíos a todo el Perú</span><i></i>
+    <span>Atención personalizada por WhatsApp</span>
+  </div>
+  <header class="masthead">
+    <div class="in">
+      <nav aria-label="Principal">
+        <a href="#looks">Looks</a>
+        <a href="#accesorios">Accesorios</a>
+        <a href="#perfumes">Perfumes</a>
+        <a href="#ofertas">Oferta</a>
+      </nav>
+      <a href="#looks" class="brand" aria-label="IVORY, catálogo"><b>IVORY<i>.</i></b><small>Viste lo extraordinario</small></a>
+      <div class="right"><a class="btn" id="waTop" href="#" target="_blank" rel="noopener"><span class="lbl">Atención</span> WhatsApp <span class="arr"></span></a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tryon" id="looks" aria-label="Pruébate el look">
+      <div class="stage">
+        <div class="intro">
+          <span class="eyebrow">Colección Otoño · Invierno 2026</span>
+          <h1>Pruébate <em>el look.</em></h1>
+          <p>Combina el medio cierre con el cargo drill. Elige tus tallas y pide el look completo.</p>
+          <nav class="rooms" aria-label="Secciones del catálogo">
+            <a href="#looks" class="on" aria-current="true"><b>01</b>Looks</a>
+            <a href="#accesorios"><b>02</b>Accesorios</a>
+            <a href="#perfumes"><b>03</b>Perfumes</a>
+          </nav>
+        </div>
+        <div class="track"></div>
+        <div class="dot" aria-hidden="true"></div>
+        <div class="footbar">
+          <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
+          <span class="bar"><i></i></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los looks</span><span class="h-touch">Desliza para ver más looks</span></span>
+        </div>
+      </div>
+      <aside class="panel" aria-labelledby="panelTitle">
+        <div class="p-head"><h2 id="panelTitle">Look <em id="lookName">Nocturno</em></h2><span class="eyebrow" id="pieceCount">2 piezas</span></div>
+        <div class="p-list" id="pieces"></div>
+        <div class="p-foot">
+          <div class="row"><span>Total del look</span><strong id="lookTotalPrice">S/ 198</strong></div>
+          <small id="lookNote">Elige tus tallas: las enviamos en el mensaje.</small>
+          <a class="btn" id="waLook" href="#" target="_blank" rel="noopener">Pedir el look por WhatsApp <span class="arr"></span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tryon" id="accesorios" aria-label="Accesorios">
+      <div class="stage">
+        <div class="intro">
+          <span class="eyebrow">Complementos</span>
+          <h1>Acce<em>sorios.</em></h1>
+          <p>Los detalles que completan tu look: cuero, metal y estilo.</p>
+          <nav class="rooms" aria-label="Secciones del catálogo">
+            <a href="#looks"><b>01</b>Looks</a>
+            <a href="#accesorios" class="on" aria-current="true"><b>02</b>Accesorios</a>
+            <a href="#perfumes"><b>03</b>Perfumes</a>
+          </nav>
+        </div>
+        <div class="track"></div>
+        <div class="dot" aria-hidden="true"></div>
+        <div class="footbar">
+          <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
+          <span class="bar"><i></i></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los accesorios</span><span class="h-touch">Desliza para ver más accesorios</span></span>
+        </div>
+      </div>
+      <aside class="panel" aria-labelledby="accesoriosTitle">
+        <div class="p-head"><h2 id="accesoriosTitle"><span class="p-cat"></span> · <em class="p-name"></em></h2><span class="eyebrow p-count"></span></div>
+        <div class="p-list"><article class="p-prod"></article></div>
+        <div class="p-foot">
+          <div class="row"><span>Precio</span><strong class="p-price">Consultar</strong></div>
+          <small class="p-note">Te confirmamos precio y disponibilidad por WhatsApp.</small>
+          <a class="btn p-wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span class="arr"></span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tryon" id="perfumes" aria-label="Perfumes">
+      <div class="stage">
+        <div class="intro">
+          <span class="eyebrow">Fragancias</span>
+          <h1>Per<em>fumes.</em></h1>
+          <p>Fragancias para cada momento del día. Elige la tuya y pídela por WhatsApp.</p>
+          <nav class="rooms" aria-label="Secciones del catálogo">
+            <a href="#looks"><b>01</b>Looks</a>
+            <a href="#accesorios"><b>02</b>Accesorios</a>
+            <a href="#perfumes" class="on" aria-current="true"><b>03</b>Perfumes</a>
+          </nav>
+        </div>
+        <div class="track"></div>
+        <div class="dot" aria-hidden="true"></div>
+        <div class="footbar">
+          <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
+          <span class="bar"><i></i></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los perfumes</span><span class="h-touch">Desliza para ver más perfumes</span></span>
+        </div>
+      </div>
+      <aside class="panel" aria-labelledby="perfumesTitle">
+        <div class="p-head"><h2 id="perfumesTitle"><span class="p-cat"></span> · <em class="p-name"></em></h2><span class="eyebrow p-count"></span></div>
+        <div class="p-list"><article class="p-prod"></article></div>
+        <div class="p-foot">
+          <div class="row"><span>Precio</span><strong class="p-price">Consultar</strong></div>
+          <small class="p-note">Te confirmamos precio y disponibilidad por WhatsApp.</small>
+          <a class="btn p-wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp <span class="arr"></span></a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="assure" aria-label="Por qué IVORY">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/></svg>
+        <p style="margin:0"><b>Envíos a todo el Perú</b><span>Lima y provincias. Costo y plazo confirmados por WhatsApp.</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.3 6.4.5-4.9 4.2 1.5 6.3L12 16l-5.6 3.3 1.5-6.3L3 8.8l6.4-.5z"/></svg>
+        <p style="margin:0"><b>Calidad que se nota</b><span>Materiales seleccionados y acabados cuidados.</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h6M9 13h4"/></svg>
+        <p style="margin:0"><b>Atención personalizada</b><span>Te asesoramos con tallas y combinaciones por WhatsApp.</span></p></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg>
+        <p style="margin:0"><b>Packs a mejor precio</b><span>Combina colores y tallas en los packs de suéteres y pantalones.</span></p></div>
+    </div>
+
+    <section class="block" id="ofertas">
+      <div class="sec-head">
+        <div><span class="eyebrow">Oferta</span><h2 class="title">Llévate más,<br><em>paga menos.</em></h2></div>
+        <p>Arma tu pack con los colores y tallas que prefieras. Te confirmamos el pedido y el envío por WhatsApp.</p>
+      </div>
+      <div class="groups" id="groups"></div>
+    </section>
+
+    <section class="block" id="preguntas" style="background:var(--white);border-top:1px solid var(--line)">
+      <div class="faq">
+        <div class="lead">
+          <span class="eyebrow">Ayuda</span>
+          <h2 class="title">Preguntas<br><em>frecuentes.</em></h2>
+          <p>¿Tienes otra consulta? Nuestro equipo te atiende directamente por WhatsApp.</p>
+          <a class="btn ghost" id="waFaq" href="#" target="_blank" rel="noopener">Escríbenos <span class="arr"></span></a>
+        </div>
+        <div>
+          <details><summary>¿Qué tallas hay disponibles?</summary><p>Suéter medio cierre: S, M, L y XL. Pantalón cargo drill: 28, 30, 32 y 34. Si estás entre dos tallas, te recomendamos la mayor para un calce más relajado.</p></details>
+          <details><summary>¿Puedo combinar colores?</summary><p>Sí. Los packs de suéteres (2 x S/ 159 y 3 x S/ 209) y la promoción de pantalones (2 x S/ 199) admiten cualquier combinación de colores y tallas.</p></details>
+          <details><summary>¿Cómo hago mi pedido?</summary><p>Elige un look, marca tus tallas y pulsa «Pedir el look por WhatsApp». Te llega el mensaje listo con las prendas, colores, tallas y el total.</p></details>
+          <details><summary>¿Hacen envíos a todo el Perú?</summary><p>Sí. Enviamos a Lima y a provincias; el costo y el plazo te los confirmamos por WhatsApp.</p></details>
+          <details><summary>¿Cómo cuido mis prendas?</summary><p>A mano o en ciclo delicado con agua fría y del revés (los suéteres, con el cierre cerrado). Seca a la sombra.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="grid">
+      <div><span class="brand"><b>IVORY<i>.</i></b><small>Viste lo extraordinario</small></span></div>
+      <div><h4>Catálogo</h4><ul><li><a href="#looks">Looks</a></li><li><a href="#accesorios">Accesorios</a></li><li><a href="#perfumes">Perfumes</a></li><li><a href="#ofertas">Oferta</a></li></ul></div>
+      <div><h4>Atención</h4><ul><li><a id="waFoot" href="#" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><button type="button" id="replay">Ver la intro</button></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 IVORY · Todos los derechos reservados</span><span>Estilo que te mueve</span></div>
+  </footer>
+</div>
+
+<script src="intro.js"></script>
+<script src="datos.js"></script>
+<script src="looks.js"></script>
+</body>
+</html>
