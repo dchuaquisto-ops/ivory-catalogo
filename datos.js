@@ -22,7 +22,7 @@ window.IVORY_DATOS = {
         {
           "id": "negro",
           "name": "Negro",
-          "img": "img/prendas/negro-mx685hwj.png",
+          "img": "img/prendas/negro.png",
           "agotado": false
         },
         {
