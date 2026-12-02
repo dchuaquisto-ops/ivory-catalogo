@@ -4,7 +4,7 @@
    Puedes editarlo a mano, pero es más fácil hacerlo desde el panel.
    ===================================================================== */
 window.IVORY_DATOS = {
-  "whatsapp": "",
+  "whatsapp": "51928696022",
   "prendas": {
     "sueter": {
       "label": "Suéter medio cierre",
