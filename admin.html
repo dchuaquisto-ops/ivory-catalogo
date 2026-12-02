@@ -158,7 +158,8 @@
 <main id="main"></main>
 <div class="toast" id="toast" role="alert"></div>
 
-<script src="datos.js"></script>
+<script>document.write('<script src="datos.js?v=' + Date.now() + '"><\/script>');</script>
+<script>if (!window.IVORY_DATOS) document.write('<script src="datos.js"><\/script>');</script>
 <script>
 /* =====================================================================
    IVORY — Panel de administración
