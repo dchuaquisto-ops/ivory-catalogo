@@ -17,7 +17,7 @@ window.IVORY_DATOS = {
         "XL"
       ],
       "tallasAgotadas": [],
-      "agotado": false,
+      "agotado": true,
       "colors": [
         {
           "id": "negro",
@@ -68,7 +68,7 @@ window.IVORY_DATOS = {
         "34"
       ],
       "tallasAgotadas": [],
-      "agotado": false,
+      "agotado": true,
       "colors": [
         {
           "id": "beige",
