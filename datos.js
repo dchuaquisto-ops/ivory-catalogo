@@ -335,7 +335,7 @@ window.IVORY_DATOS = {
     },
     {
       "id": "salon",
-      "name": "salon",
+      "name": "pantalon",
       "detail": "salom 100 puro ",
       "price": 222,
       "sizes": [
