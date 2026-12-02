@@ -332,6 +332,29 @@ window.IVORY_DATOS = {
           "agotado": false
         }
       ]
+    },
+    {
+      "id": "salon",
+      "name": "salon",
+      "detail": "salom 100 puro ",
+      "price": 222,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "tallasAgotadas": [],
+      "agotado": false,
+      "desc": "chocolatasda",
+      "colors": [
+        {
+          "id": "color-1",
+          "name": "salon unico ",
+          "img": "img/ropa/salon-color-1-mx6gzcdc0.jpg",
+          "agotado": false
+        }
+      ]
     }
   ]
 };
