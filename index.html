@@ -480,6 +480,13 @@
   .sheet-look .top{position:absolute;left:0;top:0;z-index:2;aspect-ratio:auto 630/738}
   .sheet-look .pants{position:absolute;left:11.55%;width:76.9%;top:35.9%;aspect-ratio:auto 560/1240}
   .sheet .panel{border:0;min-height:100%}
+  /* En celular el detalle ya no va debajo de la fila: solo aparece en la ficha al tocar */
+  @media (max-width:980px){ .tryon > .panel{display:none} }
+  @media (max-width:560px) and (hover:none){   /* en celular: aviso corto de que se puede tocar */
+    .footbar .hint{display:block!important;font-size:8.5px;letter-spacing:.14em;color:var(--templado-2)}
+    .footbar .hint .h-touch{display:none}
+    .footbar .hint::after{content:"Toca para ver detalle"}
+  }
   html.sheet-open,html.sheet-open body{overflow:hidden}
   @media (prefers-reduced-motion:reduce){ .sheet{transition:none} }
   .prontotag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);white-space:nowrap;z-index:5;pointer-events:none;padding:6px 10px;background:#1a1210;
