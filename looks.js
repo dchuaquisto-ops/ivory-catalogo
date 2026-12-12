@@ -41,6 +41,59 @@ const money = p => p ? `S/ ${p}` : 'Consultar';
 const restart = el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); };
 
 /* =====================================================================
+   FICHA EN CELULAR — al tocar una prenda se abre a pantalla completa con
+   solo su información (el mismo panel de la derecha, movido a la ficha).
+   «Volver» o el botón atrás del celular la cierran.
+   ===================================================================== */
+const MOBILE = matchMedia('(max-width:980px)');
+const sheet = document.createElement('div');
+sheet.className = 'sheet'; sheet.hidden = true;
+sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+sheet.innerHTML = `<div class="sheet-bar"><button type="button" class="sheet-back"><span aria-hidden="true">←</span> Volver</button><span class="sheet-title"></span></div>
+  <div class="sheet-body"><div class="sheet-hero"></div></div>`;
+document.body.appendChild(sheet);
+const sheetBody = $('.sheet-body', sheet), sheetHero = $('.sheet-hero', sheet);
+let sheetHome = null, sheetTimer = 0, sheetY = 0;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const sheetHeroFor = {};   // cada sala puede poner una imagen grande arriba (los looks)
+function restorePanel() {
+  clearTimeout(sheetTimer);
+  if (sheetHome) {
+    sheetHome.parent.insertBefore(sheetHome.panel, sheetHome.next); sheetHome = null;
+    scrollTo(0, sheetY);   // la página vuelve exactamente donde estaba
+  }
+  sheet.hidden = true;
+}
+function openSheet(sec, i) {
+  restorePanel();
+  sheetY = scrollY;
+  const panel = $('.panel', sec);
+  sheetHome = { panel, parent: panel.parentNode, next: panel.nextSibling };
+  const hero = sheetHeroFor[sec.id] ? sheetHeroFor[sec.id](i) : '';
+  sheetHero.innerHTML = hero; sheetHero.hidden = !hero;
+  $('.sheet-title', sheet).textContent = sec.getAttribute('aria-label') || '';
+  sheetBody.appendChild(panel);
+  sheetBody.scrollTop = 0;
+  sheet.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
+  document.documentElement.classList.add('sheet-open');
+  if (!(history.state && history.state.ficha)) history.pushState({ ficha: 1 }, '');
+  $('.sheet-back', sheet).focus({ preventScroll: true });
+}
+function closeSheet(fromBack) {
+  if (!sheetHome || !sheet.classList.contains('open')) return;
+  sheet.classList.remove('open');
+  document.documentElement.classList.remove('sheet-open');
+  sheetTimer = setTimeout(restorePanel, reduce ? 0 : 340);
+  if (!fromBack && history.state && history.state.ficha) history.back();
+}
+$('.sheet-back', sheet).addEventListener('click', () => closeSheet(false));
+addEventListener('popstate', () => closeSheet(true));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(false); });
+MOBILE.addEventListener('change', e => { if (!e.matches) closeSheet(false); });
+// El botón de WhatsApp abre otra app: la ficha se queda abierta para volver a ella.
+
+/* =====================================================================
    SALA: fila que sigue al mouse (reutilizable)
    ===================================================================== */
 const rooms = [];
@@ -87,8 +140,11 @@ function createRoom(sec, items, { render, onActive, gapK = 1.18 }) {
   track.addEventListener('click', e => {
     const f = e.target.closest('[data-i]'); if (!f || S.moved) return;
     const i = +f.dataset.i;
-    if (i === S.active && matchMedia('(max-width:980px)').matches) $('.panel', sec).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    else S.target = i;
+    if (!MOBILE.matches) { S.target = i; return; }
+    // Celular: centra la prenda tocada y abre su ficha a pantalla completa
+    S.target = S.pos = i;
+    if (S.active !== i) { S.active = i; $('.n', sec).textContent = pad2(i + 1); onActive(i); }
+    openSheet(sec, i);
   });
 
   function frame() {
@@ -141,6 +197,7 @@ const looksRoom = createRoom($('#looks'), LOOKS, {
   onActive: showLook,
 });
 
+sheetHeroFor.looks = i => `<div class="sheet-look">${figureHTML(LOOKS[i])}</div>`;
 function showLook(i) {
   const l = LOOKS[i];
   $('#lookName').textContent = l.name;

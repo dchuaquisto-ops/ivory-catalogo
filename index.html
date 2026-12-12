@@ -460,6 +460,28 @@
     padding:8px 16px;background:rgba(18,12,10,.86);border:1px solid var(--templado);color:var(--templado-2);
     font-size:10px;letter-spacing:.32em;text-transform:uppercase}
   .card .soldtag{top:46%}
+
+  /* =========================================================
+     FICHA DE PRODUCTO EN CELULAR (looks.js · openSheet)
+     ========================================================= */
+  .sheet{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:var(--rico-2);color:var(--ivory);
+    transform:translateY(100%);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+  .sheet.open{transform:none}
+  .sheet-bar{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
+    background:var(--noche);border-bottom:1px solid var(--hair)}
+  .sheet-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:none;border:1px solid var(--templado);
+    color:var(--templado-2);font:inherit;font-size:11px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+  .sheet-back span{font-size:16px;letter-spacing:0}
+  .sheet-title{margin-left:auto;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--templado-2)}
+  .sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sheet-hero{display:flex;justify-content:center;padding:28px 0 18px;background:radial-gradient(60% 70% at 50% 45%,rgba(184,135,63,.22),transparent 70%)}
+  .sheet-look{position:relative;height:min(50svh,440px);aspect-ratio:.376}
+  .sheet-look img{display:block;width:100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+  .sheet-look .top{position:absolute;left:0;top:0;z-index:2;aspect-ratio:auto 630/738}
+  .sheet-look .pants{position:absolute;left:11.55%;width:76.9%;top:35.9%;aspect-ratio:auto 560/1240}
+  .sheet .panel{border:0;min-height:100%}
+  html.sheet-open,html.sheet-open body{overflow:hidden}
+  @media (prefers-reduced-motion:reduce){ .sheet{transition:none} }
   .prontotag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);white-space:nowrap;z-index:5;pointer-events:none;padding:6px 10px;background:#1a1210;
     border:1px solid var(--templado);color:var(--templado-2);font-size:9px;letter-spacing:.28em;text-transform:uppercase}
   .look.sold > img,.card.sold img{filter:grayscale(.85) brightness(.7) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
@@ -740,7 +762,7 @@
         <div class="footbar">
           <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
           <span class="bar"><i></i></span>
-          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los looks</span><span class="h-touch">Desliza para ver más looks</span></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los looks</span><span class="h-touch">Desliza para ver más looks · toca para ver el detalle</span></span>
         </div>
       </div>
       <aside class="panel" aria-labelledby="panelTitle">
@@ -772,7 +794,7 @@
         <div class="footbar">
           <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
           <span class="bar"><i></i></span>
-          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer las prendas</span><span class="h-touch">Desliza para ver más prendas</span></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer las prendas</span><span class="h-touch">Desliza para ver más prendas · toca para ver el detalle</span></span>
         </div>
       </div>
       <aside class="panel" aria-labelledby="ropaTitle">
@@ -804,7 +826,7 @@
         <div class="footbar">
           <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
           <span class="bar"><i></i></span>
-          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los accesorios</span><span class="h-touch">Desliza para ver más accesorios</span></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los accesorios</span><span class="h-touch">Desliza para ver más accesorios · toca para ver el detalle</span></span>
         </div>
       </div>
       <aside class="panel" aria-labelledby="accesoriosTitle">
@@ -836,7 +858,7 @@
         <div class="footbar">
           <span class="num" aria-live="polite"><b class="n">01</b> / <span class="t">01</span></span>
           <span class="bar"><i></i></span>
-          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los perfumes</span><span class="h-touch">Desliza para ver más perfumes</span></span>
+          <span class="hint"><span class="h-desk">Mueve el mouse para recorrer los perfumes</span><span class="h-touch">Desliza para ver más perfumes · toca para ver el detalle</span></span>
         </div>
       </div>
       <aside class="panel" aria-labelledby="perfumesTitle">
@@ -902,7 +924,7 @@
 <!-- datos.js se pide siempre fresco: así los cambios del panel se ven apenas se publican -->
 <script>document.write('<script src="datos.js?v=' + Date.now() + '"><\/script>');</script>
 <script>if (!window.IVORY_DATOS) document.write('<script src="datos.js"><\/script>');</script>
-<script src="looks.js?v=20261212"></script>
+<script src="looks.js?v=20261212b"></script>
 <script src="ui.js?v=20261212"></script>
 </body>
 </html>
