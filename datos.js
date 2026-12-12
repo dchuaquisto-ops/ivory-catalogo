@@ -309,52 +309,5 @@ window.IVORY_DATOS = {
       ]
     }
   ],
-  "ropa": [
-    {
-      "id": "pantalones",
-      "name": "pantalones",
-      "detail": "ealdjfhmhsdbf",
-      "price": 232,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "tallasAgotadas": [],
-      "agotado": false,
-      "desc": "sdgeryruntyudtyjdtykdtuktkituiketiety",
-      "colors": [
-        {
-          "id": "color-1",
-          "name": "Único",
-          "img": "img/ropa/pantalones-color-1-mx6gtt9d0.png",
-          "agotado": false
-        }
-      ]
-    },
-    {
-      "id": "salon",
-      "name": "pantalon",
-      "detail": "alumnos chacoteros ",
-      "price": 9999999999,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "tallasAgotadas": [],
-      "agotado": false,
-      "desc": "alumnos y todo ",
-      "colors": [
-        {
-          "id": "color-1",
-          "name": "salon unico ",
-          "img": "img/ropa/salon-color-1-mx6gzcdc0.jpg",
-          "agotado": false
-        }
-      ]
-    }
-  ]
+  "ropa": []
 };
