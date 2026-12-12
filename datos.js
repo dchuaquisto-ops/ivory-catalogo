@@ -208,6 +208,15 @@ window.IVORY_DATOS = {
   ],
   "perfumes": [
     {
+      "id": "khamrah",
+      "name": "Khamrah",
+      "detail": "Lattafa · Dulce especiado",
+      "price": null,
+      "img": "img/perfumes/khamrah.jpg",
+      "agotado": false,
+      "desc": "Dulce, especiada y duradera. Una fragancia envolvente y sofisticada que deja huella."
+    },
+    {
       "id": "perfume-1",
       "name": "Noir",
       "detail": "Amaderado · 100 ml",
