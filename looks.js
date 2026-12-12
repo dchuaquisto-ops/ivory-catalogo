@@ -75,11 +75,13 @@ function openSheet(sec, i) {
   sheetBody.appendChild(panel);
   sheetBody.scrollTop = 0;
   sheet.hidden = false;
+  sheetBody.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open')));
   document.documentElement.classList.add('sheet-open');
   if (!(history.state && history.state.ficha)) history.pushState({ ficha: 1 }, '');
   $('.sheet-back', sheet).focus({ preventScroll: true });
-  tilt.gy = tilt.gx = 0; tiltReady();
+  tilt.gy = tilt.gx = 0;
+  storyStart();
 }
 function closeSheet(fromBack) {
   if (!sheetHome || !sheet.classList.contains('open')) return;
@@ -97,7 +99,7 @@ MOBILE.addEventListener('change', e => { if (!e.matches) closeSheet(false); });
 /* ---------- Giro 3D de la foto en la ficha ----------
    Deslizar el dedo a los lados gira la foto en 3D (con brillo que se mueve).
    En Android también responde al inclinar el celular. Al soltar vuelve al centro. */
-const TILT = '.sheet .ph, .sheet .sheet-look';
+const TILT = '.sheet .st-visual';
 const tilt = { el: null, drag: null, ry: 0, rx: 0, gy: 0, gx: 0, base: null };
 function tiltApply(el, ry, rx) {
   el.style.transform = `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg)`;
@@ -107,7 +109,7 @@ function tiltApply(el, ry, rx) {
 function tiltReady() {   // se llama al abrir la ficha: prepara la foto y la mueve un poco para avisar
   const el = $(TILT); tilt.base = null; if (!el || reduce) return;
   el.classList.add('tilt');
-  if (!$('.glare', el)) el.insertAdjacentHTML('beforeend', '<span class="glare" aria-hidden="true"></span><span class="spin-hint" aria-hidden="true">↔ Desliza para girar</span>');
+  if (!$('.glare', el)) el.insertAdjacentHTML('beforeend', `${el.classList.contains('st-photo') ? '<span class="glare" aria-hidden="true"></span>' : ''}<span class="spin-hint" aria-hidden="true">↔ Desliza para girar</span>`);
   el.classList.remove('sway'); void el.offsetWidth; el.classList.add('sway');
 }
 sheet.addEventListener('pointerdown', e => {
@@ -138,6 +140,99 @@ addEventListener('deviceorientation', e => {
   if (Math.abs(tilt.gy) > 3) el.classList.remove('sway');
   if (!el.classList.contains('sway')) { el.classList.add('drag'); tiltApply(el, tilt.gy, tilt.gx); }
 });
+
+/* ---------- Historia de la ficha ----------
+   Al abrir, la prenda se arma con partículas doradas. Al deslizar hacia arriba la «cámara»
+   se acerca al detalle, aparecen textos grandes y el fondo pasa de oscuro a claro.
+   Debajo sigue la información para pedir (tallas, precio y WhatsApp). */
+const storyHTML = ({ visual, photo, cat, name, lines, desc }) => `<div class="story">
+  <div class="st-stage">
+    <div class="st-light" aria-hidden="true"></div>
+    <div class="st-zoom"><div class="st-visual${photo ? ' st-photo' : ''}">${visual}</div></div>
+    <canvas class="st-burst" aria-hidden="true"></canvas>
+    <div class="st-copy st-c1"><span class="eyebrow">IVORY · ${esc(cat)}</span><h2>${esc(name)}</h2></div>
+    <div class="st-copy st-c2">${lines.map((t, k) => `<p style="--k:${k}">${esc(t)}</p>`).join('')}</div>
+    <div class="st-copy st-c3"><p>${esc(desc)}</p></div>
+    <span class="st-down" aria-hidden="true">Desliza hacia arriba</span>
+  </div></div>`;
+const photoStory = (p, img, cat) => storyHTML({ visual: `<img class="st-img" src="${esc(img)}" alt="${esc(p.name)}">`, photo: true, cat,
+  name: p.name, lines: String(p.detail || '').split('·').map(t => t.trim()).filter(Boolean), desc: p.desc || '' });
+function storyFrame() {
+  const st = $('.story', sheet); if (!st) return;
+  const H = $('.st-stage', st).offsetHeight;
+  const p = clamp(sheetBody.scrollTop / Math.max(1, st.offsetHeight - H));
+  const seg = (a, b) => clamp((p - a) / (b - a));
+  const zIn = seg(0.2, 0.52), zOut = seg(0.6, 0.84);
+  $('.st-zoom', st).style.transform = `translateY(${((zIn - zOut) * 10).toFixed(2)}%) scale(${(1 + 0.7 * zIn - 0.68 * zOut).toFixed(3)})`;
+  st.style.setProperty('--c1', (1 - seg(0.06, 0.2)).toFixed(3));
+  st.style.setProperty('--c2', (seg(0.26, 0.38) * (1 - seg(0.54, 0.62))).toFixed(3));
+  st.style.setProperty('--c2y', ((1 - seg(0.26, 0.4)) * 30).toFixed(1) + 'px');
+  st.style.setProperty('--light', seg(0.6, 0.78).toFixed(3));
+  st.style.setProperty('--c3', seg(0.74, 0.88).toFixed(3));
+  st.style.setProperty('--down', (1 - seg(0, 0.05)).toFixed(3));
+}
+sheetBody.addEventListener('scroll', () => requestAnimationFrame(storyFrame), { passive: true });
+async function storyStart() {
+  const st = $('.story', sheet); if (!st) { tiltReady(); return; }
+  const H = sheetBody.clientHeight;
+  $('.st-stage', st).style.height = H + 'px';
+  st.style.height = (H * (reduce ? 1 : 3.1)) + 'px';
+  sheetBody.scrollTop = 0;   // cada ficha empieza arriba (no recuerda la anterior)
+  storyFrame();
+  const vis = $('.st-visual', st), imgs = [...vis.querySelectorAll('img')];
+  if (!reduce && imgs.length) {
+    vis.style.opacity = 0;
+    await Promise.race([Promise.all(imgs.map(im => im.decode().catch(() => {}))), new Promise(r => setTimeout(r, 900))]);
+    if (!st.isConnected) return;
+    await burst(st, vis, imgs).catch(() => {});
+    vis.style.opacity = '';
+  }
+  if (st.isConnected) tiltReady();
+}
+// La prenda se arma con partículas: cada punto toma el color real de la foto y vuela a su lugar
+function burst(st, vis, imgs) {
+  const cv = $('.st-burst', st), stage = $('.st-stage', st), sr = stage.getBoundingClientRect();
+  const W = Math.round(sr.width), Hh = Math.round(sr.height), dpr = Math.min(2, devicePixelRatio || 1);
+  const off = document.createElement('canvas'); off.width = W; off.height = Hh;
+  const o = off.getContext('2d', { willReadFrequently: true });
+  imgs.forEach(im => {
+    const r = im.getBoundingClientRect(); if (!im.naturalWidth || !r.width) return;
+    if (getComputedStyle(im).objectFit === 'cover') {   // la foto recortada como se ve en pantalla
+      const k = Math.max(r.width / im.naturalWidth, r.height / im.naturalHeight), sw = r.width / k, sh = r.height / k;
+      o.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, r.left - sr.left, r.top - sr.top, r.width, r.height);
+    } else o.drawImage(im, r.left - sr.left, r.top - sr.top, r.width, r.height);
+  });
+  let data; try { data = o.getImageData(0, 0, W, Hh).data; } catch (e) { return Promise.resolve(); }
+  const step = W > 420 ? 6 : 5, P = [], R = Math.max(W, Hh) * 0.75;
+  for (let y = 0; y < Hh; y += step) for (let x = 0; x < W; x += step) {
+    const k = (y * W + x) * 4; if (data[k + 3] < 60) continue;
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * R;
+    P.push({ x, y, sx: x + Math.cos(a) * d, sy: y + Math.sin(a) * d - 40, d: Math.random() * 0.35 + (1 - y / Hh) * 0.12,
+      c: `rgb(${data[k]},${data[k + 1]},${data[k + 2]})`, g: Math.random() < 0.22 });
+  }
+  if (!P.length) return Promise.resolve();
+  cv.width = W * dpr; cv.height = Hh * dpr;
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const T = 1250, t0 = performance.now(), s = step * 0.9;
+  return new Promise(res => {
+    const tick = now => {
+      if (!st.isConnected) return res();
+      const t = (now - t0) / T;
+      ctx.clearRect(0, 0, W, Hh);
+      for (const q of P) {
+        const u = clamp((t - q.d) / 0.55), e = 1 - Math.pow(1 - u, 3);
+        ctx.globalAlpha = Math.min(1, 0.15 + u * 1.6);
+        ctx.fillStyle = q.g && u < 0.85 ? '#d9b77c' : q.c;
+        ctx.fillRect(q.sx + (q.x - q.sx) * e, q.sy + (q.y - q.sy) * e, s, s);
+      }
+      if (t < 1.02) return requestAnimationFrame(tick);
+      vis.style.transition = 'opacity .45s'; vis.style.opacity = '';
+      cv.style.transition = 'opacity .45s'; cv.style.opacity = 0;
+      setTimeout(() => { ctx.clearRect(0, 0, W, Hh); cv.style.opacity = ''; cv.style.transition = ''; vis.style.transition = ''; res(); }, 460);
+    };
+    requestAnimationFrame(tick);
+  });
+}
 
 /* =====================================================================
    SALA: fila que sigue al mouse (reutilizable)
@@ -243,7 +338,12 @@ const looksRoom = createRoom($('#looks'), LOOKS, {
   onActive: showLook,
 });
 
-sheetHeroFor.looks = i => `<div class="sheet-look">${figureHTML(LOOKS[i])}</div>`;
+sheetHeroFor.looks = i => {
+  const l = LOOKS[i];
+  return storyHTML({ visual: `<div class="sheet-look">${figureHTML(l)}</div>`, cat: 'Looks', name: `Look ${l.name}`,
+    lines: KINDS.map(k => `${PRENDAS[k].short} ${color(k, l[k]).name.toLowerCase()}`),
+    desc: 'Dos piezas pensadas para ir juntas. Elige tus tallas y pídelo por WhatsApp.' });
+};
 function showLook(i) {
   const l = LOOKS[i];
   $('#lookName').textContent = l.name;
@@ -309,6 +409,7 @@ function productRoom(id, items, category) {
   });
   $('.p-cat', sec).textContent = category;
   $('.p-count', sec).textContent = `${items.length} piezas`;
+  sheetHeroFor[id] = i => photoStory(items[i], items[i].img, category);
   const wa = $('.p-wa', sec), waText = wa.innerHTML;
   function show(i) {
     const p = items[i];
@@ -366,6 +467,7 @@ function productRoom(id, items, category) {
     onActive: i => show(i, true),
   });
   if (!ROPA.length) return;
+  sheetHeroFor.ropa = i => photoStory(ROPA[i], cur(i).img, 'Ropa');
   $('.p-count', sec).textContent = `${ROPA.length} ${ROPA.length === 1 ? 'prenda' : 'prendas'}`;
   const wa = $('.p-wa', sec), waText = wa.innerHTML, box = $('.p-prod', sec);
 
