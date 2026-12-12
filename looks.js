@@ -79,6 +79,7 @@ function openSheet(sec, i) {
   document.documentElement.classList.add('sheet-open');
   if (!(history.state && history.state.ficha)) history.pushState({ ficha: 1 }, '');
   $('.sheet-back', sheet).focus({ preventScroll: true });
+  tilt.gy = tilt.gx = 0; tiltReady();
 }
 function closeSheet(fromBack) {
   if (!sheetHome || !sheet.classList.contains('open')) return;
@@ -92,6 +93,51 @@ addEventListener('popstate', () => closeSheet(true));
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(false); });
 MOBILE.addEventListener('change', e => { if (!e.matches) closeSheet(false); });
 // El botón de WhatsApp abre otra app: la ficha se queda abierta para volver a ella.
+
+/* ---------- Giro 3D de la foto en la ficha ----------
+   Deslizar el dedo a los lados gira la foto en 3D (con brillo que se mueve).
+   En Android también responde al inclinar el celular. Al soltar vuelve al centro. */
+const TILT = '.sheet .ph, .sheet .sheet-look';
+const tilt = { el: null, drag: null, ry: 0, rx: 0, gy: 0, gx: 0, base: null };
+function tiltApply(el, ry, rx) {
+  el.style.transform = `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg)`;
+  el.style.setProperty('--glare', `${(50 - ry * 1.6).toFixed(1)}%`);
+  el.style.setProperty('--shade', (Math.abs(ry) / 45 * 0.35).toFixed(3));
+}
+function tiltReady() {   // se llama al abrir la ficha: prepara la foto y la mueve un poco para avisar
+  const el = $(TILT); tilt.base = null; if (!el || reduce) return;
+  el.classList.add('tilt');
+  if (!$('.glare', el)) el.insertAdjacentHTML('beforeend', '<span class="glare" aria-hidden="true"></span><span class="spin-hint" aria-hidden="true">↔ Desliza para girar</span>');
+  el.classList.remove('sway'); void el.offsetWidth; el.classList.add('sway');
+}
+sheet.addEventListener('pointerdown', e => {
+  const el = e.target.closest(TILT); if (!el || reduce) return;
+  el.classList.remove('sway'); el.classList.add('drag', 'used');
+  tilt.el = el; tilt.drag = { x: e.clientX, y: e.clientY, ry: tilt.ry, rx: tilt.rx };
+});
+sheet.addEventListener('pointermove', e => {
+  if (!tilt.drag) return;
+  const d = tilt.drag;
+  tilt.ry = clamp(d.ry + (e.clientX - d.x) * 0.4, -55, 55);
+  tilt.rx = e.pointerType === 'mouse' ? clamp(d.rx - (e.clientY - d.y) * 0.25, -20, 20) : 0;
+  tiltApply(tilt.el, tilt.ry, tilt.rx);
+});
+const tiltEnd = () => {
+  if (!tilt.drag) return;
+  tilt.drag = null; tilt.ry = tilt.rx = 0;
+  tilt.el.classList.remove('drag'); tiltApply(tilt.el, tilt.gy, tilt.gx);   // vuelve al centro con suavidad
+};
+sheet.addEventListener('pointerup', tiltEnd); sheet.addEventListener('pointercancel', tiltEnd);
+// Inclinar el celular (Android; en iPhone Safari pide permiso, así que ahí solo funciona con el dedo)
+addEventListener('deviceorientation', e => {
+  if (reduce || !sheet.classList.contains('open') || tilt.drag || e.gamma == null) return;
+  const el = $(TILT); if (!el) return;
+  if (!tilt.base) tilt.base = { b: e.beta, g: e.gamma };
+  tilt.gy += (clamp((e.gamma - tilt.base.g) * 0.9, -22, 22) - tilt.gy) * 0.25;
+  tilt.gx += (clamp(-(e.beta - tilt.base.b) * 0.5, -12, 12) - tilt.gx) * 0.25;
+  if (Math.abs(tilt.gy) > 3) el.classList.remove('sway');
+  if (!el.classList.contains('sway')) { el.classList.add('drag'); tiltApply(el, tilt.gy, tilt.gx); }
+});
 
 /* =====================================================================
    SALA: fila que sigue al mouse (reutilizable)

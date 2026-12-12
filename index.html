@@ -474,12 +474,30 @@
   .sheet-back span{font-size:16px;letter-spacing:0}
   .sheet-title{margin-left:auto;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--templado-2)}
   .sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .sheet-hero{display:flex;justify-content:center;padding:28px 0 18px;background:radial-gradient(60% 70% at 50% 45%,rgba(184,135,63,.22),transparent 70%)}
+  .sheet-hero{display:flex;justify-content:center;padding:28px 0 44px;background:radial-gradient(60% 70% at 50% 45%,rgba(184,135,63,.22),transparent 70%)}
   .sheet-look{position:relative;height:min(50svh,440px);aspect-ratio:.376}
   .sheet-look img{display:block;width:100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
   .sheet-look .top{position:absolute;left:0;top:0;z-index:2;aspect-ratio:auto 630/738}
   .sheet-look .pants{position:absolute;left:11.55%;width:76.9%;top:35.9%;aspect-ratio:auto 560/1240}
   .sheet .panel{border:0;min-height:100%}
+  /* Giro 3D de la foto en la ficha (looks.js · tilt) */
+  .sheet .p-prod,.sheet-hero{perspective:900px}
+  .tilt{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.9,.25,1.25);touch-action:pan-y;cursor:grab;
+    -webkit-user-select:none;user-select:none;box-shadow:0 30px 50px -28px rgba(0,0,0,.85)}
+  .sheet-look.tilt{box-shadow:none}
+  .tilt.drag{transition:transform .08s linear;cursor:grabbing}
+  .tilt img{-webkit-user-drag:none;pointer-events:none}
+  .tilt .glare{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,236,200,.28) 50%,transparent 62%) var(--glare,50%) 0/260% 100% no-repeat,
+      linear-gradient(rgba(0,0,0,var(--shade,0)),rgba(0,0,0,var(--shade,0)))}
+  .sheet-look .glare{display:none}
+  .spin-hint{position:absolute;left:50%;bottom:12px;z-index:4;transform:translateX(-50%) translateZ(30px);white-space:nowrap;pointer-events:none;
+    padding:6px 12px;background:rgba(18,12,10,.78);border:1px solid var(--hair-2);color:var(--templado-2);font-size:9px;letter-spacing:.24em;
+    text-transform:uppercase;transition:opacity .4s}
+  .sheet-look .spin-hint{bottom:-30px}
+  .tilt.used .spin-hint{opacity:0}
+  .tilt.sway{animation:sway 2.6s ease-in-out .35s 1}
+  @keyframes sway{0%,100%{transform:rotateY(0)}30%{transform:rotateY(-22deg)}70%{transform:rotateY(22deg)}}
   /* En celular el detalle ya no va debajo de la fila: solo aparece en la ficha al tocar */
   @media (max-width:980px){ .tryon > .panel{display:none} }
   @media (max-width:560px) and (hover:none){   /* en celular: aviso corto de que se puede tocar */
@@ -931,7 +949,7 @@
 <!-- datos.js se pide siempre fresco: así los cambios del panel se ven apenas se publican -->
 <script>document.write('<script src="datos.js?v=' + Date.now() + '"><\/script>');</script>
 <script>if (!window.IVORY_DATOS) document.write('<script src="datos.js"><\/script>');</script>
-<script src="looks.js?v=20261212b"></script>
+<script src="looks.js?v=20261212c"></script>
 <script src="ui.js?v=20261212"></script>
 </body>
 </html>
