@@ -318,5 +318,29 @@ window.IVORY_DATOS = {
       ]
     }
   ],
-  "ropa": []
+  "ropa": [
+    {
+      "id": "baggy",
+      "name": "Pantalón baggy",
+      "detail": "Denim gris lavado · corte ancho",
+      "price": null,
+      "sizes": [
+        "28",
+        "30",
+        "32",
+        "34"
+      ],
+      "tallasAgotadas": [],
+      "agotado": false,
+      "desc": "Jean de corte ancho y caída relajada en gris lavado. Cómodo, urbano y fácil de combinar con el medio cierre.",
+      "colors": [
+        {
+          "id": "gris",
+          "name": "Gris lavado",
+          "img": "img/ropa/baggy-gris.jpg",
+          "agotado": false
+        }
+      ]
+    }
+  ]
 };

@@ -400,21 +400,21 @@ function updateTotal(i) {
    SALAS 2 y 3 — ACCESORIOS Y PERFUMES
    ===================================================================== */
 function productRoom(id, items, category) {
-  const sec = $('#' + id), qty = items.map(() => 1);
+  const sec = $('#' + id), pan = $('.panel', sec), qty = items.map(() => 1);   // pan: el panel (puede estar dentro de la ficha)
   const room = createRoom(sec, items, {
     gapK: 1.12,
     render: p => `<figure class="card${p.agotado ? ' sold' : ''}" role="button" tabindex="-1" aria-label="${esc(p.name)}${p.agotado ? ' (agotado)' : ''}"><span class="shadow"></span>
       <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)}</figcaption>${p.agotado ? '<span class="soldtag">Agotado</span>' : !p.price ? '<span class="prontotag">Muy pronto</span>' : ''}</figure>`,
     onActive: i => show(i),
   });
-  $('.p-cat', sec).textContent = category;
-  $('.p-count', sec).textContent = `${items.length} piezas`;
+  $('.p-cat', pan).textContent = category;
+  $('.p-count', pan).textContent = `${items.length} piezas`;
   sheetHeroFor[id] = i => photoStory(items[i], items[i].img, category);
-  const wa = $('.p-wa', sec), waText = wa.innerHTML;
+  const wa = $('.p-wa', pan), waText = wa.innerHTML;
   function show(i) {
     const p = items[i];
-    $('.p-name', sec).textContent = p.name;
-    const box = $('.p-prod', sec);
+    $('.p-name', pan).textContent = p.name;
+    const box = $('.p-prod', pan);
     box.innerHTML = `<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
       <span class="eyebrow">IVORY · ${esc(category)} · ${esc(p.detail)}</span>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
@@ -427,35 +427,35 @@ function productRoom(id, items, category) {
   function update(i) {
     const p = items[i], q = qty[i];
     if (p.agotado) {
-      $('.p-price', sec).textContent = 'Agotado';
-      $('.p-note', sec).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
+      $('.p-price', pan).textContent = 'Agotado';
+      $('.p-note', pan).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
       wa.innerHTML = 'Avisarme cuando vuelva <span class="arr"></span>';
       wa.href = waLink(`Hola IVORY, me interesa ${p.name} (${p.detail}). ¿Me avisan cuando vuelva a estar disponible?`);
       return;
     }
     if (!p.price) { // sin precio = todavía no llega: «Muy pronto en stock»
-      $('.p-price', sec).textContent = 'Muy pronto';
-      $('.p-note', sec).textContent = 'Llega muy pronto. Escríbenos y te avisamos apenas esté en stock.';
+      $('.p-price', pan).textContent = 'Muy pronto';
+      $('.p-note', pan).textContent = 'Llega muy pronto. Escríbenos y te avisamos apenas esté en stock.';
       wa.innerHTML = 'Avisarme cuando llegue <span class="arr"></span>';
       wa.href = waLink(`Hola IVORY, me interesa ${p.name} (${p.detail}). ¿Me avisan cuando llegue?`);
       return;
     }
     wa.innerHTML = waText;
-    $('.p-price', sec).textContent = `S/ ${p.price * q}`;
-    $('.p-note', sec).textContent = `${q} × S/ ${p.price}`;
+    $('.p-price', pan).textContent = `S/ ${p.price * q}`;
+    $('.p-note', pan).textContent = `${q} × S/ ${p.price}`;
     wa.href = waLink(`Hola IVORY, quiero ${q} × ${p.name} (${p.detail}) — S/ ${p.price * q}.`);
   }
-  $('.p-prod', sec).addEventListener('click', e => {
+  $('.p-prod', pan).addEventListener('click', e => {
     const b = e.target.closest('[data-q]'); if (!b) return;
     const i = room.active; qty[i] = Math.max(1, Math.min(9, qty[i] + +b.dataset.q));
-    $('.stepper span', sec).textContent = qty[i]; update(i);
+    $('.stepper span', pan).textContent = qty[i]; update(i);
   });
 }
 /* =====================================================================
    SALA «ROPA» — prendas agregadas desde el panel (color + talla + cantidad)
    ===================================================================== */
 (function ropaRoom() {
-  const sec = $('#ropa');
+  const sec = $('#ropa'), pan = $('.panel', sec);   // pan: el panel (puede estar dentro de la ficha)
   const tagged = p => p.tallasAgotadas || [];
   const itemOut = p => p.agotado || p.colors.every(c => c.agotado) || (p.sizes?.length > 0 && p.sizes.every(t => tagged(p).includes(t)));
   const st = ROPA.map(p => ({ c: Math.max(0, p.colors.findIndex(c => !c.agotado)), size: null, q: 1 }));
@@ -468,12 +468,12 @@ function productRoom(id, items, category) {
   });
   if (!ROPA.length) return;
   sheetHeroFor.ropa = i => photoStory(ROPA[i], cur(i).img, 'Ropa');
-  $('.p-count', sec).textContent = `${ROPA.length} ${ROPA.length === 1 ? 'prenda' : 'prendas'}`;
-  const wa = $('.p-wa', sec), waText = wa.innerHTML, box = $('.p-prod', sec);
+  $('.p-count', pan).textContent = `${ROPA.length} ${ROPA.length === 1 ? 'prenda' : 'prendas'}`;
+  const wa = $('.p-wa', pan), waText = wa.innerHTML, box = $('.p-prod', pan);
 
   function show(i, animate) {
     const p = ROPA[i], s = st[i], c = cur(i), out = itemOut(p);
-    $('.p-name', sec).textContent = p.name;
+    $('.p-name', pan).textContent = p.name;
     box.innerHTML = `<div class="ph"><img src="${esc(c.img)}" alt="${esc(p.name)} ${esc(c.name)}"></div>
       <span class="eyebrow">IVORY · Ropa${p.detail ? ' · ' + esc(p.detail) : ''}</span>
       <h3>${esc(p.name)}</h3>
@@ -493,16 +493,16 @@ function productRoom(id, items, category) {
   function update(i) {
     const p = ROPA[i], s = st[i], c = cur(i);
     if (itemOut(p)) {
-      $('.p-price', sec).textContent = 'Agotado';
-      $('.p-note', sec).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
+      $('.p-price', pan).textContent = 'Agotado';
+      $('.p-note', pan).textContent = 'Escríbenos y te avisamos cuando vuelva a estar disponible.';
       wa.innerHTML = 'Avisarme cuando vuelva <span class="arr"></span>';
       wa.href = waLink(`Hola IVORY, me interesa ${p.name}. ¿Me avisan cuando vuelva a estar disponible?`);
       return;
     }
     wa.innerHTML = waText;
     const needSize = p.sizes?.length && !s.size;
-    $('.p-price', sec).textContent = p.price ? `S/ ${p.price * s.q}` : 'Consultar';
-    $('.p-note', sec).textContent = needSize ? 'Elige tu talla: la enviamos en el mensaje.'
+    $('.p-price', pan).textContent = p.price ? `S/ ${p.price * s.q}` : 'Consultar';
+    $('.p-note', pan).textContent = needSize ? 'Elige tu talla: la enviamos en el mensaje.'
       : p.price ? `${s.q} × S/ ${p.price}` : 'Te confirmamos precio y disponibilidad por WhatsApp.';
     const det = [`color ${c.name.toLowerCase()}`, p.sizes?.length ? `talla ${s.size || 'por definir'}` : ''].filter(Boolean).join(' — ');
     wa.href = waLink(p.price
