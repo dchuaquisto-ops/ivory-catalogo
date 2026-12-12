@@ -201,7 +201,7 @@ function productRoom(id, items, category) {
   const room = createRoom(sec, items, {
     gapK: 1.12,
     render: p => `<figure class="card${p.agotado ? ' sold' : ''}" role="button" tabindex="-1" aria-label="${esc(p.name)}${p.agotado ? ' (agotado)' : ''}"><span class="shadow"></span>
-      <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)}</figcaption>${p.agotado ? '<span class="soldtag">Agotado</span>' : ''}</figure>`,
+      <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"><figcaption>${esc(p.name)}</figcaption>${p.agotado ? '<span class="soldtag">Agotado</span>' : !p.price ? '<span class="prontotag">Muy pronto</span>' : ''}</figure>`,
     onActive: i => show(i),
   });
   $('.p-cat', sec).textContent = category;
@@ -215,6 +215,7 @@ function productRoom(id, items, category) {
       <span class="eyebrow">IVORY · ${esc(category)} · ${esc(p.detail)}</span>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
       ${p.agotado ? '<span class="sold-lbl big">Agotado</span>'
+        : !p.price ? '<span class="sold-lbl big">Muy pronto en stock</span>'
         : `<div class="stepper" role="group" aria-label="Cantidad"><button type="button" data-q="-1" aria-label="Menos">−</button><span>${qty[i]}</span><button type="button" data-q="1" aria-label="Más">+</button></div>`}`;
     restart(box);
     update(i);
@@ -228,12 +229,17 @@ function productRoom(id, items, category) {
       wa.href = waLink(`Hola IVORY, me interesa ${p.name} (${p.detail}). ¿Me avisan cuando vuelva a estar disponible?`);
       return;
     }
+    if (!p.price) { // sin precio = todavía no llega: «Muy pronto en stock»
+      $('.p-price', sec).textContent = 'Muy pronto';
+      $('.p-note', sec).textContent = 'Llega muy pronto. Escríbenos y te avisamos apenas esté en stock.';
+      wa.innerHTML = 'Avisarme cuando llegue <span class="arr"></span>';
+      wa.href = waLink(`Hola IVORY, me interesa ${p.name} (${p.detail}). ¿Me avisan cuando llegue?`);
+      return;
+    }
     wa.innerHTML = waText;
-    $('.p-price', sec).textContent = p.price ? `S/ ${p.price * q}` : 'Consultar';
-    $('.p-note', sec).textContent = p.price ? `${q} × S/ ${p.price}` : 'Te confirmamos precio y disponibilidad por WhatsApp.';
-    wa.href = waLink(p.price
-      ? `Hola IVORY, quiero ${q} × ${p.name} (${p.detail}) — S/ ${p.price * q}.`
-      : `Hola IVORY, me interesa ${q} × ${p.name} (${p.detail}). ¿Precio y disponibilidad?`);
+    $('.p-price', sec).textContent = `S/ ${p.price * q}`;
+    $('.p-note', sec).textContent = `${q} × S/ ${p.price}`;
+    wa.href = waLink(`Hola IVORY, quiero ${q} × ${p.name} (${p.detail}) — S/ ${p.price * q}.`);
   }
   $('.p-prod', sec).addEventListener('click', e => {
     const b = e.target.closest('[data-q]'); if (!b) return;

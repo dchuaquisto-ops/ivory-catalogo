@@ -6,6 +6,21 @@
 <title>IVORY — Catálogo Otoño · Invierno 2026</title>
 <meta name="description" content="Catálogo IVORY: looks, accesorios y perfumes. Elige tus tallas y haz tu pedido con atención personalizada por WhatsApp.">
 <meta name="theme-color" content="#1a1210">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IVORY">
+<meta property="og:title" content="IVORY — Catálogo Otoño · Invierno 2026">
+<meta property="og:description" content="Looks, accesorios y perfumes. Elige tu talla y pide por WhatsApp. Envíos a todo el Perú.">
+<meta property="og:url" content="https://dchuaquisto-ops.github.io/ivory-catalogo/">
+<meta property="og:image" content="https://dchuaquisto-ops.github.io/ivory-catalogo/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_PE">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Si el celular no lee .avif (equipos muy antiguos), usa la versión .png -->
+<script>addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/\.avif($|\?)/.test(t.src)&&!t.dataset.fb){t.dataset.fb=1;t.src=t.src.replace(/\.avif/,'.png');}},true);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/hero.jpg">
@@ -445,6 +460,8 @@
     padding:8px 16px;background:rgba(18,12,10,.86);border:1px solid var(--templado);color:var(--templado-2);
     font-size:10px;letter-spacing:.32em;text-transform:uppercase}
   .card .soldtag{top:46%}
+  .prontotag{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);white-space:nowrap;z-index:5;pointer-events:none;padding:6px 10px;background:#1a1210;
+    border:1px solid var(--templado);color:var(--templado-2);font-size:9px;letter-spacing:.28em;text-transform:uppercase}
   .look.sold > img,.card.sold img{filter:grayscale(.85) brightness(.7) drop-shadow(0 18px 24px rgba(0,0,0,.35))}
   .sold-lbl{display:inline-block;font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--templado-2);border:1px solid var(--templado);padding:4px 9px}
   .sold-lbl.big{font-size:11px;padding:10px 16px}

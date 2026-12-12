@@ -418,7 +418,7 @@ const VIEWS = {
 function productView(key, title) {
   const list = D[key];
   return `<div class="lead"><div><h1>${title}</h1>
-    <p>Deja el precio vacío para que aparezca «Consultar». Las fotos se ven mejor cuadradas o verticales.</p></div>
+    <p>Deja el precio vacío para que aparezca «Muy pronto en stock» (aún no llega). Pon el precio cuando lo tengas. Las fotos se ven mejor cuadradas o verticales.</p></div>
     <button type="button" class="btn" data-act="addProd" data-list="${key}">+ Nuevo producto</button></div>
     <section class="card"><div class="rows">${list.map((p, i) => `
       <div class="row prod">
@@ -426,7 +426,7 @@ function productView(key, title) {
         <div class="grid">
           <label class="f">Nombre<input type="text" data-path="${key}.${i}.name" value="${esc(p.name)}"></label>
           <label class="f">Detalle<input type="text" data-path="${key}.${i}.detail" value="${esc(p.detail)}"></label>
-          <label class="f">Precio (S/)<input type="number" min="0" step="1" data-type="numOrNull" data-path="${key}.${i}.price" value="${p.price ?? ''}" placeholder="Consultar"></label>
+          <label class="f">Precio (S/)<input type="number" min="0" step="1" data-type="numOrNull" data-path="${key}.${i}.price" value="${p.price ?? ''}" placeholder="Muy pronto"></label>
           <label class="f wide">Descripción<textarea data-path="${key}.${i}.desc" rows="2">${esc(p.desc)}</textarea></label>
         </div>
         <div class="acts">${fileBtn(`${key}.${i}.img`, key, p.id)}${stateBtn(`${key}.${i}.agotado`, p.agotado)}${moveBtns(key, i, list.length)}</div>

@@ -22,37 +22,37 @@ window.IVORY_DATOS = {
         {
           "id": "negro",
           "name": "Negro",
-          "img": "img/prendas/negro.png",
+          "img": "img/prendas/negro.avif",
           "agotado": false
         },
         {
           "id": "azul-marino",
           "name": "Azul marino",
-          "img": "img/prendas/azul-marino.png",
+          "img": "img/prendas/azul-marino.avif",
           "agotado": false
         },
         {
           "id": "blanco",
           "name": "Blanco",
-          "img": "img/prendas/blanco.png",
+          "img": "img/prendas/blanco.avif",
           "agotado": false
         },
         {
           "id": "verde",
           "name": "Verde",
-          "img": "img/prendas/verde.png",
+          "img": "img/prendas/verde.avif",
           "agotado": false
         },
         {
           "id": "vino",
           "name": "Vino",
-          "img": "img/prendas/vino.png",
+          "img": "img/prendas/vino.avif",
           "agotado": false
         },
         {
           "id": "gris-claro",
           "name": "Gris claro",
-          "img": "img/prendas/gris-claro.png",
+          "img": "img/prendas/gris-claro.avif",
           "agotado": false
         }
       ]
@@ -73,31 +73,31 @@ window.IVORY_DATOS = {
         {
           "id": "beige",
           "name": "Beige",
-          "img": "img/pantalones/beige.png",
+          "img": "img/pantalones/beige.avif",
           "agotado": false
         },
         {
           "id": "negro",
           "name": "Negro",
-          "img": "img/pantalones/negro.png",
+          "img": "img/pantalones/negro.avif",
           "agotado": false
         },
         {
           "id": "blanco",
           "name": "Blanco",
-          "img": "img/pantalones/blanco.png",
+          "img": "img/pantalones/blanco.avif",
           "agotado": false
         },
         {
           "id": "marron",
           "name": "Marrón",
-          "img": "img/pantalones/marron.png",
+          "img": "img/pantalones/marron.avif",
           "agotado": false
         },
         {
           "id": "arena",
           "name": "Arena",
-          "img": "img/pantalones/arena.png",
+          "img": "img/pantalones/arena.avif",
           "agotado": false
         }
       ]
